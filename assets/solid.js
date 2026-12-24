@@ -4,13 +4,13 @@
 ((L)=>{
  const {B,root,main,$,$$,h,icon,ib,clamp,pad,add,paint,modal,close,on,teardown,markBtn,file,say,replace,url,linkHere,sibling}=L;
  const jacket=FolioData,plans=[
-  ['scripts','怎样把“火”写进一格？','apZs2','2050 年日语','ch07f1','三种刻法'],
-  ['fields','把当事人和参照分别留下，会得到什么？','ch10s1','感觉与域','ch05f2','三域与四位'],
-  ['empty','“没有”与一格空白相差什么？','ch11s8','公域与私域','ch05f3','从“有”到未刻'],
-  ['arcs','“漂亮”写两字，在弧上算几步？','ch11f1','女域长弧','ch01f1','两条弧的母序'],
-  ['logic','一项判断有了根据，为什么还可能变成执？','ch14f2','逻辑域的温度意象','ch05f2','逻辑域的位置'],
-  ['flow','从感觉走到梦，一定得经过掉或炸吗？','ch13f3','游的入口','ch05f4','往复与重启'],
-  ['cycle','字擦掉以后，原来那一格能再用吗？','ch07s6','凝虚与凝实','ch11f1','字模循环']
+  ['scripts','怎样把“火”写进一格？','apZs2','2050 年日语','ch15f10','三种刻法'],
+  ['fields','把当事人和参照分别留下，会得到什么？','ch10s1','感觉与域','ch04f5','三域与四位'],
+  ['empty','“没有”与一格空白相差什么？','ch11s8','公域与私域','ch03f2','从“有”到未刻'],
+  ['arcs','“漂亮”写两字，在弧上算几步？','ch11f1','女域长弧','ch14f4','两条弧的母序'],
+  ['logic','一项判断有了根据，为什么还可能变成执？','ch14f2','逻辑域的温度意象','ch04f5','逻辑域的位置'],
+  ['flow','从感觉走到梦，一定得经过掉或炸吗？','ch13f3','游的入口','ch04f6','往复与重启'],
+  ['cycle','字擦掉以后，原来那一格能再用吗？','ch07s6','凝虚与凝实','ch07f5','字模循环']
  ].map(([key,question,ref,refName,to,toName],i)=>({id:i+1,key,name:jacket.panels[i][0],question,ref,refName,to,toName}));
  const female=['勾','漂亮',...'熟滑润顺嫩柔娇姣骚爽作酥爆掉'], male=[...'闷沉猛糙邪痞寸冲炸'],reason=[...'疑辨明确执昏傻'];
  const R=Math.PI/180, n=v=>Math.round(v*10)/10,seq=(count,fn)=>Array.from({length:count},(_,i)=>fn(i)).join('');
@@ -465,7 +465,7 @@
      <p>点字细看。也可用 <span lang="en">Tab</span> 键换图，方向键选字，回车进入。</p>
      <div class="folio-key"><span>形与位置</span><span>生成与往复</span><span>转折与终止</span></div>
      <div class="poster-actions"><button class="btn fill" data-enlarge>${icon('move',17)}放大总图</button>${posterLink()}</div>
-     <div class="index-notes"><a class="textlink" href="#read/ch07s6">从“凝实”读起 ${icon('right',16)}</a><a class="textlink" href="${sibling}#read/ch11f1">对读字模循环 ${icon('diag',16)}</a></div>
+     <div class="index-notes"><a class="textlink" href="#read/ch07s6">从“凝实”读起 ${icon('right',16)}</a><a class="textlink" href="${sibling}#read/ch07f5">对读字模循环 ${icon('diag',16)}</a></div>
     </div>
     <div class="index-plate"><div class="drawing-stage" tabindex="0" aria-label="凝实总图，按 Tab 换图，方向键选字，回车细看"><div class="zoom-plane">${whole()}</div></div><div class="poster-tools">${toolbar('总图比例')}<div>${ib('move','放大总图','data-enlarge')}${ib('share','复制总图链接','data-link-plate')}${markBtn('#solid','凝实','七幅图合观','凝实')}</div></div></div>
    </div>
@@ -532,7 +532,7 @@
    if(id===4)links.push(['ch12f1','男域长弧']);
    if(id===1)links.unshift(['apZs1','2050 年英文']);
    const ext=id===4?'<a href="'+sibling+'#arc">对演双弧 '+icon('diag',14)+'</a>':'';
-   $('.folio-related').innerHTML=links.map(([x,t])=>`<a href="#read/${x}">${h(t)} ${icon('right',14)}</a>`).join('')+`<a href="${sibling}#read/${to}">对读《意识生成》· ${h(toName)} ${icon('diag',14)}</a>${ext}`;
+   $('.folio-related').innerHTML=links.map(([x,t])=>`<a href="#read/${x}">${h(t)} ${icon('right',14)}</a>`).join('')+`<a href="${sibling}#read/${to}">对读《意识生成器》· ${h(toName)} ${icon('diag',14)}</a>${ext}`;
    $('#keep-plate').innerHTML=markBtn(locationOf(),name+' · '+heading,line,'凝实');
    if(flag&&attr!=null)$(`.studio [data-${flag}="${attr}"]`)?.focus({preventScroll:true});
    if(sync)replace(locationOf())

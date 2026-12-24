@@ -287,7 +287,7 @@
      <div class="chapterbody">${u.body.map((a,i)=>renderBlock(a,i,u)).join('')}</div>
     </article>
     <nav class="pager">${prev?`<a href="#read/${prev.id}"><small>${icon('left',16)} 上一篇</small><b>${h(prev.name)}</b></a>`:'<a href="#book">全书目录</a>'}
-     ${next?`<a href="#read/${next.id}"><small>下一篇 ${icon('right',16)}</small><b>${h(next.name)}</b></a>`:`<a href="${sibling}"><small>两书互读 ${icon('diag',16)}</small><b>${cn?'基于字素的意识生成理论':'未来汉语'}</b></a>`}</nav>
+     ${next?`<a href="#read/${next.id}"><small>下一篇 ${icon('right',16)}</small><b>${h(next.name)}</b></a>`:`<a href="${sibling}"><small>两书互读 ${icon('diag',16)}</small><b>${cn?'意识生成器':'未来汉语'}</b></a>`}</nav>
    </div><div class="marginrail"><button class="ib" data-closebook title="回到章首" aria-label="回到章首">${icon('up')}</button></div></div>`);
   fitReaderRail($('.chapterrail'));
   const body=$('.chapterbody'),readcol=$('.readcol');

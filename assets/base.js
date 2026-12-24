@@ -40,7 +40,7 @@ window.Lab = (() => {
  function url(path,p={}){let a=new URLSearchParams;for(let [k,v]of Object.entries(p))if(v!=null&&v!=='')a.set(k,String(v));return '#'+path+(a.size?'?'+a:'')}
  function hash(){let t=location.hash.slice(1)||'home',j=t.indexOf('?'),r=j<0?t:t.slice(0,j),p=new URLSearchParams(j<0?'':t.slice(j+1)),[view,...args]=r.split('/').map(dec);return {view,args,p,path:r,full:'#'+t}}
  const sibling='../'+(cn?'ch-gen':'chinese2050')+'/index.html';
- const name=cn?'未来汉语':'字素生成', peer=cn?'字素生成':'未来汉语',short=cn?'未来汉语':B.title;
+ const name=cn?'未来汉语':'字素生成', peer=cn?'意识生成器':'未来汉语',short=cn?'未来汉语':B.title;
  const nav=cn?[['home','首页'],['solid','凝实'],['atlas','语脉图'],['lex','词典'],['compose','试写'],['study','研习'],['book','读全书']]:
   [['home','字阵'],['nights','两夜'],['four','四字实验'],['clock','时钟'],['arc','双弧'],['study','研究室'],['book','读全书']];
  const alias={film:'nights',texture:'nights',cross:'book',measure:'study',read:'book',refs:'book',index:'book',figures:'book',examples:'lex',machine:'study',quiz:'study',compare:'study',units:'four',methods:'study',stages:'study',article:'study'};

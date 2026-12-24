@@ -6,7 +6,7 @@
  const {pairs,samples}=window.Paired;
  const path=(lang,to)=>((lang==='c')===cn?'':sibling)+'#'+to;
  const read=(lang,to)=>path(lang,'read/'+to);
- const cname=['未来汉语','基于字素的意识生成理论'];
+ const cname=['未来汉语','意识生成器'];
  const tabs=id=>`<div class="tabs" role="group" aria-label="两书互读">${pill('#cross','对读十六题',id==='cross')}${pill('#measure','字数与读时',id==='measure')}</div>`;
  const groups=['字与感觉','时间与记忆','词与行动','从用句到成篇'];
  const hop=(lang,link,label)=>`<a class="textlink" href="${h(path(lang,link))}">${h(label)} ${icon((lang==='c')===cn?'right':'diag',15)}</a>`;
@@ -135,7 +135,7 @@
    <section class="m-foot"><h2>计量说明</h2>
     <p>男女两域各选五组。每组各取一处语义焦点，标出详文中与它相应的说法。即使字数相近，主语、时间范围和话里作出的判断仍可能有出入。</p>
     <p>同一条合成声线 Huihui，速度档 0，单声道，每秒 22,050 个采样点。合计与比值先用整数计算，显示到小数点后三位。导出表保留采样点数。合成读时不能用来推定人的理解速度。</p>
-    <div class="actions">${hop('c','read/ch19~42','《未来汉语》第 19 章')}${hop('t','read/ch13t2','《基于字素的意识生成理论》第 13 章')}</div>
+    <div class="actions">${hop('c','read/ch19~42','《未来汉语》第 19 章')}${hop('t','read/ch15t15','《意识生成器》表 15.15')}</div>
    </section></div>`);
   function flush(scroll=false){
    totals();detail();

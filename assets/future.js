@@ -103,7 +103,7 @@
      <p>“酥游游的”里，第二个“游”多说了什么？把这样一个字换掉，把同一句话交给另一代人，听者还能不能照原意听懂？</p>
      <p>全书六部，另附英文与日语推演、词典、文体试写和两首新感觉诗。</p>
      <div class="actions"><a class="btn fill" href="#book">全书目录 ${icon('right',17)}</a>${download()}<span class="micro">${B.pages} 页 · ${(B.byteSize/1e6).toFixed(1)} MB</span></div>
-     <a class="textlink companion" href="${L.sibling}">互读《基于字素的意识生成理论》${icon('diag',17)}</a>
+     <a class="textlink companion" href="${L.sibling}">互读《意识生成器》${icon('diag',17)}</a>
     </div></section>`;
   paint(lead+more);
   $$('#main [data-jacket]').forEach(a=>a.onclick=()=>jacket(+a.dataset.jacket));
@@ -140,8 +140,8 @@
    $$('[data-term]').forEach(el=>el.onclick=()=>{which=+el.dataset.term;epoch();$('[data-term="'+which+'"]').focus({preventScroll:true})})
   }epoch()
  }
- // ch-gen 上线后，把 peerOpen 改为 true，全站通往字素站的链接即恢复。
- const peerOpen=false;
+ // 通往 ch-gen 的链接已开放。改为 false 则全站停用。
+ const peerOpen=true;
  if(!peerOpen){
   const shut=a=>{
    if(!a.getAttribute('href')?.startsWith('../ch-gen/'))return;
