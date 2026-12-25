@@ -1,6 +1,6 @@
 'use strict';
 ((L)=>{
- const {B,R,root,main,$,$$,h,icon,ib,pdf,url,hash,heading,markBtn,add,setTitle,teardown,onceReady,paint,get,set,modal,close,on,copy,linkHere,navTo,say,norm,uniq,clamp,options,pad,sibling,inline,find,highlight,links,jumpPage,glyph,pill,lex,filters,replace}=L;
+ const {sign,B,R,root,main,$,$$,h,icon,ib,pdf,url,hash,heading,markBtn,add,setTitle,teardown,onceReady,paint,get,set,modal,close,on,copy,linkHere,navTo,say,norm,uniq,clamp,options,pad,sibling,inline,find,highlight,links,jumpPage,glyph,pill,lex,filters,replace}=L;
  const D=FutureLexiconData,F=FutureChinese,M=AtlasData,words=D.entries,inventory=D.inventory;
  const keys=['entries','patterns','proposals','inventory'],labels=['词目','构式','用例与辨析','字表'],titles=['小词典','构式','扩展语例','字表'];
  const pyNorm=t=>norm(t).normalize('NFD').replace(/u\u0308/g,'v').replace(/\p{M}/gu,'').replace(/['·-]/g,'');
@@ -56,7 +56,7 @@
     <div class="row"><div class="lex-flags"><span>${labels[i]}</span><i></i>${h(caption)} ${o.core?'弧核':''}</div>
      <div class="actions tight">${markBtn('#lex/'+key,w,shortNote(x),labels[i])}${ib('clip','复制本条','data-copy="'+h([w,o.pinyin,caption,note,...usage,o.note].filter(Boolean).join('\n'))+'"',17)}${preview?'':ib('link','复制本条链接','id="copyentry"',17)}</div>
     </div>
-    <h2 class="${w.length>9?'long':''}">${g?glyph(w,false):h(w)}</h2>
+    <h2 class="${w.length>9?'long':''}">${k==='entries'&&R.marks[w]?sign(R.marks[w]):''}${g?glyph(w,false):h(w)}</h2>
     <div class="lex-labels">${phon(o.pinyin)}${o.stage?`<span class="tag" title="${h(D.legend.stage[o.stage])}">${o.stage}</span>`:''}
     ${o.pos?`<span class="tag">${h(D.legend.pos[o.pos]||o.pos)}</span>`:''}${o.kind?`<span class="tag">${h(o.kind)}</span>`:''}${subp}</div>
    </div>
@@ -75,7 +75,7 @@
  }
  function info(){
   modal('查词说明',`<div class="manual">
-   <h3>一个词，四个入口</h3><p>词目与构式对应附录 A。用例与辨析另收 1,296 项，保留同形异义和具体语境。字表列 400 个登记单位，供核对双弧和原域。几个数各有分母。</p>
+   <h3>一个词，四个入口</h3><p>词目与构式对应附录 A。用例与辨析另收 ${D.proposals.length.toLocaleString('en-US')} 项，保留同形异义和具体语境。字表列 ${inventory.length} 个登记单位，供核对双弧和原域。几个数各有分母。</p>
    <p>输入“闷骚骚的”，能反查词目、构式和详例。输入拼音可不标调，用 v 代 ü。只记得一句话里的几个字，也可直接查。切换到例句库可按例号检索。</p>
    <h3>词目标记</h3>${Object.entries(D.legend.stage).map(([k,v])=>`<p><span class="tag">${k}</span>　${h(v)}</p>`).join('')}
    <p>字表只列构成分析的候选项。同形的字在具体句中是否起这项作用，仍需看替换和使用条件。“现代标准域”为完整词域名，其末两字不作“准域”检出。</p>
@@ -171,25 +171,37 @@
   update(!initial&&!p.get('kind')&&!!q);
   if(m.matches&&initial)onceReady(()=>box.scrollIntoView({block:'start'}))
  }
+ const marked=/(^|　)(?:\^|\*{1,2})(?=\S)/gu;
+ // An empty result still leads somewhere. Look in the dictionary, then in the whole text.
+ function noExample(q,s){
+  if(!q)return '';
+  const word=byWord(q),narrowed=Object.values(s).some(Boolean);
+  return `<div class="empty"><p>例句库里没有查到“${h(q)}”。</p><div class="actions">
+   ${narrowed?`<a class="btn small" href="${h(url('examples',{q}))}">在全部例句里查</a>`:''}
+   <a class="btn small" href="${h(word?'#lex/'+word:url('lex',{q}))}">${word?'看词典里的词条':'到词典查'}</a>
+   <button class="btn small" data-fulltext="${h(q)}">在全书正文里查</button></div></div>`
+ }
  function examples({p}){
   let ct=uniq(R.notes.map(t=>t[6])).sort((a,b)=>a.startsWith('ap')?1:b.startsWith('ap')?-1:a.localeCompare(b));
   paint(`<div class="wrap subpage lexical"><div class="row wordtop"><h1>例句库</h1>${tabStrip('examples')}</div>
-   <p class="leadex">共 ${R.notes.length} 组。按印本例号、语句或说明检索。补例、续例与增例用来对读，另行编号。</p><div id="filterhost"></div></div>`);
-  const types=[['例','书中编号单例'],['补例','补例'],['续例','续例'],['增例','增例']];
+   <p class="leadex">共 ${R.notes.length} 组。按印本例号、语句或说明检索，书中的编号例全部收入。引例较长的只录开头，成篇语例列题名，点“读上下文”可看全文。补例、续例、增例、新例和变例取自行文、对话和词典，另行编号。</p><p class="leadex">例句前的 ${sign('^')} 指2026年见于网友个别评论、文章或弹幕，${sign('*')} 指笔者构拟，把握较大，${sign('**')} 指把握较小。</p><div id="filterhost"></div></div>`);
+  const types=[['例','书中编号单例'],['引例','书中引例'],['成篇语例','成篇语例'],['补例','补例'],['续例','续例'],['增例','增例'],['新例','新例'],['变例','变例']];
   let range={};
   filters(R.notes,p,{view:'examples',options:[['ch','全部章节',ct.map(id=>[id,links.get(id).u.label+'　'+links.get(id).u.name])],['kind','全部例句',types]],placeholder:'如“例 4.20”“接域”“脚远”',limit:16,
-   counter:'组',by:([num,x,n,pg,ps,id,ch],s)=>(!s.ch||s.ch===ch)&&(!s.kind||num.split('例')[0]+'例'===s.kind),
-   query:(t,q)=>/^(?:[补续增]?例)?[\db]+\.\d+$/i.test(q)?norm(t[0])===q||norm(t[0])==='例'+q:find(q,norm(t.slice(0,3).join('')))>-1,
-   content:([num,x,n,pg,ps,id,ch],q)=>{
-    const anchor=id.includes('~')?url('read/'+id,{q:x.split('　')[0].trim().slice(0,54)}):'#read/'+id;
+   counter:'组',by:([num,x,n,pg,ps,id,ch,type],s)=>(!s.ch||s.ch===ch)&&(!s.kind||(type||num.split('例')[0]+'例')===s.kind),
+   query:(t,q)=>/^(?:[补续增新变]?例)?[\dabz]+\.\d+$/i.test(q)?norm(t[0])===q||norm(t[0])==='例'+q:find(q,norm(t[0]+t[1].replace(marked,'$1')+t[2]))>-1,
+   empty:(q,s)=>noExample(q,s),
+   content:([num,x,n,pg,ps,id,ch,type,twins],q)=>{
+    const lines=x.split('　').map(t=>{const m=t.match(/^(\^|\*{1,2})/);return m?sign(m[0])+highlight(t.slice(m[0].length),q):highlight(t,q)}),bare=x.replace(marked,'$1'),entry=id.startsWith('wE');
+    const anchor=entry?'#lex/'+id.slice(1):id.includes('~')?url('read/'+id,{q:bare.split('　')[0].trim().slice(0,54)}):'#read/'+id;
     return `<article class="example-row"><div class="ex-meta"><span>${highlight(num,q)}</span>${markBtn(url('examples',{q:num}),num,x,'例句')}</div><div>
-     <blockquote>${x.split('　').map(t=>highlight(t,q)).join('<br>')}</blockquote>
-     <p>${highlight(n,q)}</p><div class="actions">${jump(anchor||'#read/'+ch,'读上下文')}${pdf(Number(ps.split('—')[0]),'书页 '+pg)}
+     <blockquote${type?' class="passage"':''}>${lines.join('<br>')}</blockquote>
+     <p>${highlight(n,q)}</p>${twins.length?`<p class="twins">同一句又见 ${twins.map(t=>`<a href="${h(url('examples',{q:t}))}">${h(t)}</a>`).join('、')}</p>`:''}<div class="actions">${jump(anchor,entry?'读词条':'读上下文')}${pdf(Number(ps.split('—')[0]),'书页 '+pg)}
      <button class="hintlink" data-copy="${h(x)}">${icon('clip',15)} 复制</button>
      <button class="hintlink" data-read-words="${h(x)}">句中查词</button></div>
      </div></article>`
    }});
-  on(main,'click',e=>{let btn=e.target.closest('[data-read-words]');if(!btn)return;let t=btn.dataset.readWords;let matches=words.filter(w=>find(w.head,t)>=0).sort((a,b)=>b.head.length-a.head.length);
+  on(main,'click',e=>{const whole=e.target.closest('[data-fulltext]');if(whole){L.search(whole.dataset.fulltext);return}let btn=e.target.closest('[data-read-words]');if(!btn)return;let t=btn.dataset.readWords;let matches=words.filter(w=>find(w.head,t)>=0).sort((a,b)=>b.head.length-a.head.length);
     let units=inventory.filter(a=>t.includes(a.head));
     modal('这句话可以查什么',`<div class="manual"><blockquote>${h(t)}</blockquote>
      ${matches.length?`<h3>词目</h3><div class="actions tight">${matches.map(v=>chspan(v.head)).join('')}</div>`:''}

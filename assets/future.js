@@ -90,7 +90,7 @@
    <section class="wrap triptych">
     ${[
      ['atlas','语脉图','从一个字看见一个域。','词云 · 字素圆盘',L.medallion('atlas')],
-     ['lex','中文小词典','从“舒嫩”查到“舒骚”。','806 词目 · 81 种构式',L.medallion('lex')],
+     ['lex','中文小词典','从“舒嫩”查到“舒骚”。',FutureLexiconData.entries.length+' 词目 · '+FutureLexiconData.patterns.length+' 种构式',L.medallion('lex')],
      ['compose','例句与例文试写','同一段话能压到几阶？','8 种文体 · 9 种域选择',L.medallion('compose')]
     ].map(([path,title,line,count,pic])=>`<a href="#${path}"><div class="exlibris">${pic}</div><small>${count}</small><h2>${title} ${icon('diag',19)}</h2><p>${line}</p></a>`).join('')}
    </section>

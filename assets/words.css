@@ -71,6 +71,9 @@
 .ex-meta .ib{color:var(--mid)}
 .example-row>div:nth-child(2){max-width:60em}
 .example-row blockquote{font:700 clamp(19px,1.68vw,26px)/1.8 var(--song);overflow-wrap:anywhere;letter-spacing:.015em}
+.example-row blockquote.passage{font-weight:500;font-size:clamp(17px,1.35vw,20px)}
+.example-row p.twins{font:400 14px/1.7 var(--sans);margin-top:-8px}
+.leadex+.leadex{margin-top:-14px}
 .example-row p{line-height:1.9;margin-block:10px 16px;color:var(--mid);font:400 17px/1.85 var(--song)}
 .example-row .actions{gap:8px 21px}
 .example-row .actions a:first-child{color:var(--tint)}
@@ -179,3 +182,5 @@
  .atlaslegend>span{font-size:11px}
  .atlaslegend .ico{display:none}
 }
+.empty .actions{justify-content:center;margin-top:18px}
+.leadex .provenance{font-size:1.05em;opacity:1;margin:0 .1em}

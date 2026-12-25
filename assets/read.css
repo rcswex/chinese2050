@@ -390,3 +390,4 @@ table{border-collapse:collapse;border-spacing:0;text-align:left;width:100%}
  .chapterrail:is([data-fit=split],[data-fit=flow]) nav .curr-chapter{grid-column:1/-1}
 }
 .chapterrail[data-fit=flow]{position:static}
+.provenance{font:400 .82em/1 var(--sans);margin-right:.12em;opacity:.72;cursor:help}

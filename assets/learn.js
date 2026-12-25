@@ -120,7 +120,8 @@
  }
 
  const machineRows=book('apA').body.find(x=>x[0]==='tab')[4].slice(1);
- const tableRows=machineRows.map(([word,phrase,scope],i)=>({word,phrase,scope,cat:i<10?0:i<22?1:i<35?2:i<45?3:4,entry:D.entries.find(x=>x.head===word)}));
+ const groups=['从简 回应 知悉 可懂 报态 报时 总报时 后 其前 其后 必','默做 默续 可问 不问 默做不问 回神 且慢 断 回题 自回题 断念 启念 全断念 并开一路 断路 点刺 点跳 断出 仅此 唯','欲引 不合 入材 不值 查记 核实 全验 按 并记 考量 考案 承许 定实 替之 并改 弥散 弥漫 拉齐 顺 消重 深搜','落盘 直出 并直出 回补 回推 落忆 装 取适 插增 补句 通用 打磨 或言 整全 收束','自收束 自适应 自优化 全体收束 全局收束 全体自收束 全局自收束 冲刺 臻美 臻善 终 完毕 为盼'].map(t=>t.split(' '));
+ const tableRows=machineRows.map(([word,phrase,scope],i)=>({word,phrase,scope,cat:groups.findIndex(g=>g.includes(word)),entry:D.entries.find(x=>x.head===word)}));
  const categories=['应答与次序','停续与范围','材料与校核','添改与存留','收束与交付'];
  const specials=['AI协作语域','协作文言','机器话'];
  const patterns=tableRows.map(r=>r.word).concat('复排').sort((a,b)=>b.length-a.length);
@@ -130,6 +131,8 @@
   const visible=s.replace(span,t=>' '.repeat(t.length));
   for(let i=0;i<visible.length;){
    let lead=visible.slice(0,i),tail=visible.slice(i);
+   // “不得落盘” rules the step out, so it is not an instruction to carry it out.
+   if(/不得$/.test(lead)&&tail.startsWith('落盘')){i+=2;continue}
    let w=patterns.find(t=>{
     if(!tail.startsWith(t))return false;
     const isSingle=t.length===1,after=tail.slice(1);
@@ -137,6 +140,8 @@
     if(t==='必')return !/[未何势务不]$/.test(lead)&&!/^[须然要定]/.test(after);
     if(t==='断')return !/[判中诊间果决推打]$/.test(lead)&&!/^[言定绝裂]/.test(after);
     if(t==='终')return !/[最始告年]$/.test(lead)&&!/^[点端于身局究止结]/.test(after);
+    if(t==='唯'||t==='顺')return (!lead||/[。；!\s！，,]$/.test(lead))&&!/^[一独有恐便利手路势带口]/.test(after);
+    if(t==='装')return /你(?:.{0,6})$/.test(lead)||!lead;
     return (!lead||/[。；!\s！，,]$/.test(lead))&&(!after||/^[,，：:。！!\s]/.test(after))
    });
    if(w){out.push([w,i]);i+=w.length}else i++
@@ -165,7 +170,7 @@
   const [,agreed,news,short]=contexts[context]||contexts[0];
   let quiet=false,question='照常',focus=agreed[0],active=true,parts=agreed.slice(),zone='',plan=[],last='',wait='',small=false,paused=[];
   const lines=[];
-  const actions=['查记','核实','插增','复排','打磨','整全','消重','弥散','补句','并改','落盘','落忆','入材','并记','替之','收束','自收束','冲刺','臻美','全体收束','全局收束'];
+  const actions=['查记','核实','插增','复排','打磨','整全','消重','弥散','补句','并改','落盘','落忆','入材','并记','替之','收束','自收束','冲刺','臻美','全体收束','全局收束','全验','定实','考案','拉齐','弥漫','回补','回推','全体自收束','全局自收束'];
   const target=raw=>{
    const phrase=raw.replace(/^[\s：:，,和把先]+/,'');
    const explicit=phrase.match(/^[“「《"‘]([^”」》"’]{1,30})[”」》"’]/u);
@@ -254,6 +259,14 @@
      case '全体收束':scope=focus;msg('合拢当前对象“'+focus+'”的各部分。其他项目另议。');break;
      case '全局收束':scope=parts.join('、')||'尚未启念';msg('合拢当前纳入项目的全部部分。'+(paused.length?paused.join('、')+'仍搁下。':scope+'都在范围内。'));break;
      case '自收束':msg('何时收、怎样收，由接办一方判断。');if(/全体$/.test(clause))scope=focus;if(/全局$/.test(clause))scope=parts.join('、')||'尚未启念';break;
+     case '全体自收束':scope=focus;msg('合拢当前对象“'+focus+'”，何时收、怎样收，由接办一方判断。');break;
+     case '全局自收束':scope=parts.join('、')||'尚未启念';msg('合拢当前纳入项目的全部部分，何时收、怎样收，由接办一方判断。');break;
+     case '全断念':{
+      const w=target(after)||after.trim().match(/^[^，。；！？：、\s]{1,12}/u)?.[0]||focus;if(!w||w==='待定'){msg('须先说清所指的项目。');break}
+      parts=parts.filter(u=>u!==w);paused=paused.filter(u=>u!==w);msg(w+'撤出所有安排，不再算它。');if(focus===w)focus=parts[0]||'待定'
+     }break;
+     case '总报时':send((zone?'美东时间 ':'')+'12:40 前全部交付。');msg('连联调、复核、交付一并算进去。这里的 12:40 是预计交付时间。');break;
+     case '承许':send('知悉。');msg('认可所提的办法，准许照办。');break;
      case '收束':{
       let obj=actions.find(u=>after.startsWith(u));
       if(obj){msg('把“'+obj+'”这一步做完，消化改动，理顺前后。');operation=k+obj;skipTo=i+k.length+obj.length}
@@ -299,7 +312,7 @@
    </div>
    <div class="message-stage"><div id="messages" aria-live="polite"></div><div id="sequence"></div></div>
   </div>
-  <div class="usage-head row"><div><div class="over">附录 A　·　53 项</div><h2>协作文言（机器话）用法表</h2></div><a class="textlink" href="#read/apA~6">表与原注 ${icon('diag',14)}</a></div>
+  <div class="usage-head row"><div><div class="over">附录 A　·　${tableRows.length} 项</div><h2>协作文言（机器话）用法表</h2></div><a class="textlink" href="#read/apA~6">表与原注 ${icon('diag',14)}</a></div>
   <div class="usage-nav row"><div class="tabs">${['全部',...categories].map((t,i)=>`<button data-cat="${i-1}" class="tab">${t}</button>`).join('')}</div><div class="usage-search">${icon('search',16)}<input type="search" aria-label="查短令、话例或释义" id="check-word" value="${h(keys.q)}" maxlength="64" placeholder="查短令、话例或释义">${ib('cross','清空检索','id="clear-check"',16)}</div></div>
   <div class="usage-grid"></div>
   <div class="machine-foot"><p>AI 协作语域里也有从常域借来的旧词。对人说“你自收束一下”，可能是熟人间夸一句省事，也可能让人听出怠慢。语气取决于这回靠这句话办成了什么，谁承受了省略的代价。</p><div class="actions">${specials.map(t=>`<a href="${lex(t)}" class="textlink">${t} ${icon('right',15)}</a>`).join('')}</div></div></div>`);

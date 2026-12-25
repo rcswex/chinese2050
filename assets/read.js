@@ -3,7 +3,7 @@
  const {B,R,cn,root,main,$,$$,h,icon,ib,pdf,pdfPage,url,hash,pill,heading,download,markBtn,add,setTitle,teardown,onceReady,paint,get,set,modal,close,on,copy,linkHere,navTo,say,norm,uniq,clamp,options,pad,sibling}=L;
  const U=B.units,A=B.at,links=new Map,figures=[],exBy=new Map(B.examples.map(a=>[a[0],a])),all=[],where=new Map;
  const words=cn?FutureLexiconData.entries:[], math=B.math,entry=term=>words.find(t=>t.head===term),dics=cn?FutureLexiconData.inventory:GlyphEngine.inventory;
- const anchors=(u,i)=>u.body[i]?.[2]||u.id+'~'+i;
+ const spot=(u,i)=>u.id+'~'+(u.keys?u.keys[i]:i), anchors=(u,i)=>u.body[i]?.[2]||spot(u,i);
  // Only attach a plate to a passage when it is paired with that plate in 凝实.
  const plates=cn?{ch11f1:'arcs',ch12f1:'arcs?at=16',ch13f3:'flow',ch14f2:'logic',apZf1:'scripts',apZf2:'scripts',postscriptf1:'all'}:
    {ch01f1:'arcs',ch05f2:'fields',ch05f3:'empty',ch05f4:'flow',ch07f1:'scripts',ch11f1:'cycle',postscriptf1:'all'};
@@ -14,12 +14,12 @@
   return '<a class="textlink plate-jump" href="'+where+'">'+label+' '+icon(cn?'right':'diag',15)+'</a>'
  }
  function plain(s){
-  return s.replace(/\{(?:jp|py):([^|}]+)(?:\|[^}]+)?\}/g,'$1').replace(/\{see:[^|}]+\|([^}]+)\}/g,'$1').replace(/[*\x60$]/g,'').replace(/[【】]/g,'')
+  return s.replace(/\{mk:[^}]+\}/g,'').replace(/\{(?:jp|py):([^|}]+)(?:\|[^}]+)?\}/g,'$1').replace(/\{see:[^|}]+\|([^}]+)\}/g,'$1').replace(/[*\x60$]/g,'').replace(/[【】]/g,'')
  }
  const safeRe=t=>t.replace(/[\\^$.*+?()[\]{}|]/g,'\\$&');
  // Modern Standard Register is a single lexeme in both books.
  const focus=new RegExp(['现代标准域',...(R.focus||[])].sort((a,b)=>b.length-a.length).map(safeRe).join('|'),'gu');
- const token=/\$[^$\n]+\$|\*{3}.+?\*{3}|\*{2}.+?\*{2}|(?<!\*)\*[^*\n]+\*|\{py:[^}]+\}|\{jp:[^}]+\}|\{see:[^}]+\}|【[^】]*】|\x60[^\x60]+\x60/gu;
+ const token=/\$[^$\n]+\$|\*{3}.+?\*{3}|\*{2}.+?\*{2}|(?<!\*)\*[^*\n]+\*|\{mk:[^}]+\}|\{py:[^}]+\}|\{jp:[^}]+\}|\{see:[^}]+\}|【[^】]*】|\x60[^\x60]+\x60/gu;
  function text(s,strong=false){
   let out=h(s).replace(/(\p{Script=Han})(?=[A-Za-z])/gu,'$1 ').replace(/([A-Za-z])(?=\p{Script=Han})/gu,'$1 ')
    .replace(/(?<![a-zA-Z0-9])(?:[A-D]{2,}|[ABXY])(?![A-Za-z0-9])/g,'<span class="formula-name">$&</span>')
@@ -28,6 +28,9 @@
   return out
  }
  const glyph=(s,active=true)=>{let w=s.trim();return active&&w?`<button type="button" class="glyph" data-glyph="${h(w)}" aria-label="字素 ${h(w)}，查看用例">${h(w)}</button>`:`<span class="glyph">${h(w||'　')}</span>`};
+ // Provenance signs set out in the writing notes of the final edition.
+ const signs={'^':'2026年见于网友个别评论、文章或弹幕','*':'笔者构拟，把握较大','**':'笔者构拟，把握较小'};
+ const sign=t=>`<span class="provenance" title="${signs[t]}">${t}</span>`;
  function inline(s,st=false,active=true){
   let a='',p=0;
   for(const m of s.matchAll(new RegExp(token.source,'gu'))){
@@ -37,6 +40,7 @@
    else if(t[0]==='*')a+='<em>'+inline(t.slice(1,-1),false,active)+'</em>';
    else if(t[0]==='【')a+=glyph(t.slice(1,-1),active);
    else if(t[0]==='$'){let k=t.slice(1,-1);a+=math[k]?'<span class="math-inline">'+math[k]+'</span>':h(k)}
+   else if(t.startsWith('{mk:'))a+=sign(t.slice(4,-1).replaceAll('∗','*'));
    else if(t.startsWith('{py:'))a+='<span class="pinyin" lang="zh-Latn">'+h(t.slice(4,-1))+'</span>';
    else if(t.startsWith('{jp:')){let [t1,t2]=t.slice(4,-1).split('|');a+='<span class="japanese" lang="ja">'+(t2?'<ruby>'+inline(t1,false,active)+'<rt>'+h(t2)+'</rt></ruby>':inline(t1,false,active))+'</span>'}
    else if(t.startsWith('{see:')){let [id,txt]=t.slice(5,-1).split('|');a+=active?`<a class="see" href="#read/${h(id)}">${h(txt)}</a>`:h(txt)}
@@ -70,7 +74,7 @@
    if(kind==='sec'){section=(num?num+'　':'')+raw;sectionId=id}
    let key=anchors(u,i),[page,end]=u.spans[i];
    let node={u,ui,i,page,end,section,sectionId,id:key,text:plain(bodyText(a)),kind,num};
-   links.set(key,node);links.set(u.id+'~'+i,node);
+   links.set(key,node);links.set(spot(u,i),node);
    all.push(node);if(kind==='fig'||kind==='tab')figures.push(node);
    for(let j=page;j<=end;j++){if(!where.has(j))where.set(j,[]);where.get(j).push(node)}
   })
@@ -143,7 +147,7 @@
   input.onkeydown=e=>{if(e.isComposing||e.keyCode===229)return;if(e.key==='Enter'||e.key==='ArrowDown'){e.preventDefault();let target=$('a.result,.fast a',host);if(e.key==='Enter')target?.click();else target?.focus()}};
   refresh()
  }
- Object.assign(L,{plain,inline,find,highlight,links,anchors,jumpPage,glyph,quickglyph,search,bodyText,queryLink});
+ Object.assign(L,{plain,sign,inline,find,highlight,links,anchors,jumpPage,glyph,quickglyph,search,bodyText,queryLink});
 
  const readingTab=(view)=>`<div class="book-nav tabs">${[['book','全书目录'],['refs','参考文献'],['figures','图表目录'],['index','索引']].map(([id,name])=>pill('#'+id,name,id===view)).join('')}</div>`;
  function tocLink(u){
@@ -258,7 +262,7 @@
   }
   if(kind==='fig'||kind==='tab')return `<figure class="rendered display-${kind}"${before}><figcaption><span>${inline(caption(id))}</span>${ib('move','放大'+(kind==='fig'?'图':'表'),'data-plate="'+id+'"',17)}</figcaption>
    ${kind==='tab'?table(a):`<button class="clickart" data-plate="${id}" aria-label="放大此图">${imageHTML(id)}</button><p class="fignote">${inline(B.fig[id][2])}</p>${inkLink(id)}`}</figure>`;
-  if(kind==='dict')return `<div class="in-dict"${before}><h3>2050 年中文小词典</h3><p>音序词目与能产格式可在本站按字、读音或用域查阅。</p><div class="actions"><a class="btn" href="#lex">806 个词目 ${icon('right',15)}</a><a class="btn" href="#lex?kind=patterns">81 个格式 ${icon('right',15)}</a>${pdf(A.wE001,'从 PDF 词目起页读')}</div></div>`;
+  if(kind==='dict')return `<div class="in-dict"${before}><h3>2050 年中文小词典</h3><p>音序词目与能产格式可在本站按字、读音或用域查阅。</p><div class="actions"><a class="btn" href="#lex">${words.length} 个词目 ${icon('right',15)}</a><a class="btn" href="#lex?kind=patterns">${FutureLexiconData.patterns.length} 个格式 ${icon('right',15)}</a>${pdf(A.wE001,'从 PDF 词目起页读')}</div></div>`;
   throw Error('Unknown block '+kind)
  }
  function pageName(x){return (x.u.label?x.u.label+'　':'')+(x.section||x.u.name)}
@@ -348,7 +352,7 @@
  }
 
  // A reference links to each argument that uses it. One item may serve more than one section.
- function filters(array,params,{name,options:opts=[],by,query,view,content,counter='项',limit=25,customHTML='',placeholder='输入检索词'}){
+ function filters(array,params,{name,options:opts=[],by,query,view,content,counter='项',limit=25,customHTML='',placeholder='输入检索词',empty}){
   let search=params.get('q')||'',page=Math.max(1,Math.floor(Number(params.get('page'))||1));
   let settings=Object.fromEntries(opts.map(([k])=>[k,params.get(k)||'']));
   $('#filterhost').innerHTML=`<div class="filters"><label class="searchline">${icon('search',18)}<input aria-label="${h(placeholder)}" maxlength="160" id="query" type="search" placeholder="${h(placeholder)}" value="${h(search)}"></label>${opts.map(([k,label,list])=>`<select aria-label="${h(label)}" id="fil-${k}">${options([['',label],...list],settings[k])}</select>`).join('')}<button class="hintlink" id="resetfilter">清除</button></div>
@@ -362,7 +366,7 @@
    let pages=Math.ceil(found.length/limit);page=clamp(page,1,Math.max(1,pages));
    $('.result-count .smalltext').textContent='共 '+found.length+' '+counter;
    $('.result-count .micro').textContent=pages>1?page+' / '+pages:'';
-   $('.items').innerHTML=found.slice((page-1)*limit,page*limit).map(x=>content(x,txt,settings)).join('')||'<div class="empty">没有相符项目。请换个词，或清除筛选条件。</div>';
+   $('.items').innerHTML=found.slice((page-1)*limit,page*limit).map(x=>content(x,txt,settings)).join('')||(empty?.(txt,settings)||'<div class="empty">没有相符项目。请换个词，或清除筛选条件。</div>');
    $('.list-page').innerHTML=pages>1?`<button class="btn small" id="prevres" ${page<=1?'disabled':''}>${icon('back',14)} 上一页</button><select id="gopage" aria-label="切换结果页">${options(Array.from({length:pages},(_,i)=>[i+1,(i+1)+' / '+pages]),page)}</select><button class="btn small" id="nextres" ${page===pages?'disabled':''}>下一页 ${icon('next',14)}</button>`:'';
    if(pages>1){
     let jump=v=>{page=+v;run(false);$('#filterhost').scrollIntoView({block:'start'})};
