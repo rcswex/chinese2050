@@ -4,7 +4,7 @@
 
 [在线阅读](https://rcswex.github.io/chinese2050/)　·　[作者个人网站](https://rcswex.github.io/)　·　[版本信息](index.html#about)　·　[书中署名与声明](pdf/book.pdf#page=4)
 
-[进入网站](index.html)　[全书目录](index.html#book)　[下载或查看 PDF](pdf/book.pdf)　[两书互读](index.html#cross)
+[进入网站](index.html)　[全书目录](index.html#book)　[下载或查看 PDF](pdf/book.pdf)（也有 [epub](epub/book.epub)）　[两书互读](index.html#cross)
 
 书里的 2050 年中文是语言学推演。原书例句有上下文，试写页另用算法构拟。两类材料各有标记。
 
@@ -21,7 +21,7 @@
 ## 读一句话
 
 - 打开[语脉图](index.html#atlas)，在词云与字素圆盘之间切换。可拖动、放大，点选图里的字词，也可直接搜词。
-- [词典](index.html#lex)包括 859 个词目、80 种构式、1,286 项拟词和 400 项字表。按字面、读音或用例查找，可转到相邻条目和原书。
+- [词典](index.html#lex)包括 860 个词目、80 种构式、1,286 项拟词和 400 项字表。按字面、读音或用例查找，可转到相邻条目和原书。
 - 在[例句库](index.html#examples)按例号、语句或说明查 867 组材料。“读上下文”定位到原段，书页链接打开相应的 PDF 页。印刷页码和 PDF 序号分列。
 - 在[词义对照](index.html#compare/living)里重读一封旧信。2026 年的写信人和 2050 年的读信人，怎样理解同一个“预活”？
 - [研习](index.html#study)包括二十问、[两首新感觉诗的逐行对读](index.html#article)、[协作文言](index.html#machine)和[字数与读时](index.html#measure)。短令演示只比较语义和先后关系，不执行真实任务。
@@ -42,4 +42,4 @@
 
 按 `/` 检索，按 `Esc` 关闭浮窗。书签和札记保存在当前浏览器，可在[书签页](index.html#shelf)另存。分享前请检查地址中携带的字词和选择。本地链接须在能访问同一目录的设备上使用。
 
-完整阅读本共 466 页。打开 [PDF](pdf/book.pdf) 可查定稿排印。网页版按屏幕宽度重排。字体及许可见[随站说明](fonts/README.md)。
+完整阅读本共 469 页。打开 [PDF](pdf/book.pdf) 可查定稿排印。在手机或阅读器上看，可以用 [epub](epub/book.epub)，两者同一版。网页版按屏幕宽度重排。字体及许可见[随站说明](fonts/README.md)。

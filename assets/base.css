@@ -231,3 +231,15 @@ dialog::backdrop{background:rgba(10,17,23,.43);backdrop-filter:blur(4px)}
  .shelf article b{font-size:18px}.shelf article .row a{display:block}.shelf article .tag{margin-inline-end:8px;vertical-align:top}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}}
+/* PDF first. The epub copy stays beneath it as one quiet line; only the word is a link. */
+.getbook{display:inline-flex;flex-direction:column;align-items:center;gap:4px}
+.epubline{display:block;font:400 13px/1.6 var(--sans);color:var(--muted);letter-spacing:.02em}
+.getbook .epubline{white-space:nowrap}
+.epubline a{display:inline-block;padding:4px 1px;color:var(--mid);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--faint)}
+.epubline a:hover{color:var(--accent);text-decoration-color:currentColor}
+.actions:has(>.getbook){align-items:flex-start}
+.actions+.epubline{font-size:14px;margin:10px 0 26px}
+.homebook .actions:has(+.epubline){margin-bottom:0}
+.footgrid .getbook{justify-self:end;align-items:flex-end;gap:0}
+.footgrid .getbook .epubline{font-size:12px}
+@media(max-width:760px){.epubline a{padding-block:9px}.footgrid .getbook{justify-self:start;align-items:flex-start}.footgrid .getbook .epubline{padding-left:26px}}

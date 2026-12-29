@@ -5,6 +5,7 @@
 | 文件 | 原字体 | 许可 |
 | --- | --- | --- |
 | song.woff2 | SourceHanSerifCN-Regular.otf | [serif-LICENSE.txt](serif-LICENSE.txt) |
+| medium.woff2 | SourceHanSerifCN-Medium.otf | [serif-LICENSE.txt](serif-LICENSE.txt) |
 | bookbold.woff2 | SourceHanSerifCN-SemiBold.otf | [serif-LICENSE.txt](serif-LICENSE.txt) |
 | display.woff2 | SourceHanSerifCN-Heavy.otf | [serif-LICENSE.txt](serif-LICENSE.txt) |
 | hei.woff2 | SourceHanSansCN-Medium.otf | [sans-LICENSE.txt](sans-LICENSE.txt) |

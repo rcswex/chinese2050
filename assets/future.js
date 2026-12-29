@@ -1,7 +1,7 @@
 /* The two models share a camera. The words remain real, selectable Chinese type. */
 'use strict';
 ((L)=>{
- const {B,$,$$,h,pad,icon,on,paint,download,add,url,get,set,modal,root,pdf}=L;
+ const {B,$,$$,h,pad,icon,on,paint,download,epub,getbook,add,url,get,set,modal,root,pdf}=L;
  const D=FutureLexiconData,J=FolioData.jacket;
  const lex=word=>{let x=D.entries.find(x=>x.head===word);return x?'#lex/'+x.id:url('lex',{q:word})};
  const isInk=()=>root.dataset.folio==='ink';
@@ -61,7 +61,7 @@
       <h1>未来汉语</h1>
       <h2>2050 年中文推演</h2>
       <p>语言是活的，然而我们可以预演语言。</p>
-      <div class="actions"><a class="btn fill large" href="#compose">试写一句 ${icon('right')}</a>${download('btn large')}</div>
+      <div class="actions"><a class="btn fill large" href="#compose">试写一句 ${icon('right')}</a>${getbook('btn large')}</div>
       <div class="book-jump"><a href="#book">${icon('book',17)} 在线阅读</a><i></i><button id="j-index">封面 33 词 ${icon('diag',14)}</button></div>
     </div>
     <div class="splashart" role="group" aria-label="封面词云，点选一个词读用法">
@@ -102,7 +102,7 @@
     <div><div class="over">陈文戈 著　·　第二版</div><h2>《未来汉语》</h2>
      <p>“酥游游的”里，第二个“游”多说了什么？把这样一个字换掉，把同一句话交给另一代人，听者还能不能照原意听懂？</p>
      <p>全书六部，另附英文与日语推演、词典、文体试写和两首新感觉诗。</p>
-     <div class="actions"><a class="btn fill" href="#book">全书目录 ${icon('right',17)}</a>${download()}<span class="micro">${B.pages} 页 · ${(B.byteSize/1e6).toFixed(1)} MB</span></div>
+     <div class="actions"><a class="btn fill" href="#book">全书目录 ${icon('right',17)}</a>${download()}<span class="micro">${B.pages} 页 · ${(B.byteSize/1e6).toFixed(1)} MB</span></div>${epub('full')}
      <a class="textlink companion" href="${L.sibling}">互读《意识生成器》${icon('diag',17)}</a>
     </div></section>`;
   paint(lead+more);

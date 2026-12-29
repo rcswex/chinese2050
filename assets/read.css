@@ -391,3 +391,12 @@ table{border-collapse:collapse;border-spacing:0;text-align:left;width:100%}
 }
 .chapterrail[data-fit=flow]{position:static}
 .provenance{font:400 .82em/1 var(--sans);margin-right:.12em;opacity:.72;cursor:help}
+.tocdetails .getbook{display:flex;width:100%;max-width:220px;align-items:stretch}
+.tocdetails .getbook .epubline{text-align:center}
+.chapterrail .getbook,.readjump .getbook{align-items:flex-start;gap:0}
+.chapterrail .getbook .epubline,.readjump .getbook .epubline{font-size:12px;padding:2px 0 2px 23px}
+.said{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1em .8em;align-items:center;padding:.55em 0 .55em 1.4em;border-left:2px solid var(--line)}
+.said .scroller{overflow-x:auto;overflow-y:hidden;padding-block:.15em;font-family:CMU,NewCMMath,var(--song)}
+.said math{font-size:1.1em;width:fit-content;margin:0}
+.said>span{font-size:.93em;color:var(--muted);white-space:nowrap}
+.said p{grid-column:1/-1;margin:0;text-indent:0;font-size:.92em;color:var(--mid)}

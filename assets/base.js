@@ -105,6 +105,11 @@ window.Lab = (() => {
  const heading=(label,title,lead='',side='')=>`<div class="pagehead"><div><div class="over">${h(label)}</div><h1>${title}</h1>${lead?'<p>'+lead+'</p>':''}</div>${side}</div>`;
  const pill=(path,text,active='')=>`<a class="tab${active?' active':''}" ${active?'aria-current="page"':''} href="${h(path)}">${h(text)}</a>`;
  const download=(klass='btn',label='免费下载 PDF')=>`<a href="pdf/book.pdf" class="${klass}" download="${h(B.pdfname)}">${icon('download',18)}${h(label)}</a>`;
+ // The reflowable copy sits under the PDF as a quiet line of text, never as a second button.
+ const epub=kind=>{if(!B.epub)return '';
+  const link=`<a href="epub/book.epub" download="${h(B.epub[0])}" aria-label="下载 epub">epub</a>`,size='，'+(B.epub[1]/1e6).toFixed(1)+' MB';
+  return `<span class="epubline">${kind==='word'?link:(kind==='full'?'在手机或阅读器上看，可以用 ':'也可以用 ')+link+size}</span>`};
+ const getbook=(klass,label,kind)=>B.epub?`<span class="getbook">${download(klass,label)}${epub(kind)}</span>`:download(klass,label);
  const pdf=(n,txt='',cls='hintlink')=>`<a title="PDF 第 ${Number(n)} 页 · 书页 ${h(B.labels[n-1])}" class="${cls}" href="pdf/book.pdf#page=${Number(n)}" target="_blank" rel="noopener">${h(txt||'PDF '+n)} ${icon('diag',13)}</a>`;
  const pdfPage=n=>B.labels.indexOf(String(n))+1;
  const groupBy=(arr,fn)=>{const m=new Map;for(const a of arr){let k=fn(a);if(!m.has(k))m.set(k,[]);m.get(k).push(a)}return m};
@@ -141,7 +146,7 @@ window.Lab = (() => {
   updateCount();
   foot.innerHTML=`<div class="wrap footgrid"><a class="footbrand" href="#home"><img src="assets/icon.svg" alt="" width="28" height="28">${h(name)}</a>
    <div class="footlinks"><a href="#book">全书目录</a><a href="#index">索引</a><a href="#figures">图表</a>${cn?'<a href="#solid">凝实</a>':''}<a href="#refs">参考文献</a><a href="#cross">两书互读</a><a href="#about">关于</a><a href="${sibling}">${peer} ${icon('diag',14)}</a></div>
-   <small>陈文戈 著</small>${download('footdown','下载 PDF')}</div>`
+   <small>陈文戈 著</small>${getbook('footdown','下载 PDF','word')}</div>`
  }
  function about(){
   const info=B.colophon, authorSite='<a href="'+h(info.url)+'" target="_blank" rel="noopener noreferrer" class="imprint-site">'+h(info.home)+' '+icon('diag',13)+'</a>';
@@ -159,7 +164,7 @@ window.Lab = (() => {
      </dl>
      <div class="imprint-note">${info.notice.map(s=>'<p>'+s.match(/[^。]+。?/gu).map(sentence=>'<span>'+h(sentence)+'</span>').join('')+'</p>').join('')}</div>
     </header>
-    <div class="actions">${download('btn fill')}<a class="btn" href="#book">全书目录</a></div>
+    <div class="actions">${download('btn fill')}<a class="btn" href="#book">全书目录</a></div>${epub('full')}
     <article class="about">
     <h2>关于本站</h2>
     <p>${cn?'本站把书中推演的语言当作一个可以试读、试写和反驳的系统。2026 年的语言事实、后续阶段的假设和 2050 年的拟例，各有自己的时间坐标。生成器在本机按场景、语法和评字关系组合试写，生成结果不计入书中例证。':'本站把书中论证改写为可操作的模型。各项演示都给出了可以改动的条件和观察的限度。四格时钟、记忆衰减和三色标记用于比较规则的后果。模型的运行不能证明机器有第一人称体验，也不能用于诊断。'}</p>
@@ -201,5 +206,5 @@ window.Lab = (() => {
   });
   window.addEventListener('hashchange',route);route()
  }
- return {B,R,cn,root,$,$$,main,popup,foot,h,xml,pad,clamp,uniq,sum,norm,han,icon,ib,get,set,dec,url,hash,sibling,name,peer,short,add,on,teardown,onceReady,paint,setTitle,navTo,replace,say,modal,close,copy,linkHere,file,heading,pill,download,pdf,pdfPage,groupBy,options,markBtn,boot,route}
+ return {B,R,cn,root,$,$$,main,popup,foot,h,xml,pad,clamp,uniq,sum,norm,han,icon,ib,get,set,dec,url,hash,sibling,name,peer,short,add,on,teardown,onceReady,paint,setTitle,navTo,replace,say,modal,close,copy,linkHere,file,heading,pill,download,epub,getbook,pdf,pdfPage,groupBy,options,markBtn,boot,route}
 })();

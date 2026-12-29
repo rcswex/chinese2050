@@ -1,6 +1,6 @@
 'use strict';
 ((L)=>{
- const {B,R,cn,root,main,$,$$,h,icon,ib,pdf,pdfPage,url,hash,pill,heading,download,markBtn,add,setTitle,teardown,onceReady,paint,get,set,modal,close,on,copy,linkHere,navTo,say,norm,uniq,clamp,options,pad,sibling}=L;
+ const {B,R,cn,root,main,$,$$,h,icon,ib,pdf,pdfPage,url,hash,pill,heading,download,getbook,markBtn,add,setTitle,teardown,onceReady,paint,get,set,modal,close,on,copy,linkHere,navTo,say,norm,uniq,clamp,options,pad,sibling}=L;
  const U=B.units,A=B.at,links=new Map,figures=[],exBy=new Map(B.examples.map(a=>[a[0],a])),all=[],where=new Map;
  const words=cn?FutureLexiconData.entries:[], math=B.math,entry=term=>words.find(t=>t.head===term),dics=cn?FutureLexiconData.inventory:GlyphEngine.inventory;
  const spot=(u,i)=>u.id+'~'+(u.keys?u.keys[i]:i), anchors=(u,i)=>u.body[i]?.[2]||spot(u,i);
@@ -192,7 +192,7 @@
   let before=cn?`<div class="tocrow"><a href="#atlas"><span class="tocnumber">代前言</span><b>2050 年中文语脉图</b><small>iii</small></a></div>`:U.filter(u=>u.page<B.parts[0].page).map(tocLink).join('');
   paint(`<div class="wrap subpage book-page">${readingTab('book')}<section class="book-layout"><aside class="toccover"><a href="pdf/book.pdf#page=1" target="_blank" rel="noopener"><img src="assets/cover.webp" width="324" height="455" alt="《${B.title}》封面"></a>
   <div class="tocdetails"><h1>${cn?'未来汉语':'基于字素的<br>意识生成理论'}</h1>${cn?'<p>2050 年中文推演　第二版</p>':''}<p>陈文戈 著</p>
-  <p class="micro">${cn?'':'导章　'}20 章　${B.pages} 页　${(B.byteSize/1e6).toFixed(1)} MB</p>${download('btn fill')}
+  <p class="micro">${cn?'':'导章　'}20 章　${B.pages} 页　${(B.byteSize/1e6).toFixed(1)} MB</p>${getbook('btn fill')}
   ${recent?`<a class="btn small" href="${h(recent.path)}">继续阅读 ${icon('right',15)}</a>`:''}</div></aside>
   <article class="toc"><div class="row"><h2>目录</h2><div class="actions"><button type="button" class="hintlink" data-search>${icon('search',15)}检索</button><button type="button" class="hintlink" id="fold">展开节次</button></div></div>
     <div class="tocgroup front"><div class="tocrow"><a href="#about"><span class="tocnumber"></span><b>版本信息</b><small>${h(B.labels[A.credits-1])}</small></a></div>${before}</div>
@@ -254,6 +254,7 @@
   if(kind==='code')return `<div class="intro-code"${before}><span>Python　·　两组记录</span><pre><code>${h(x)}</code></pre><a href="#nights/cube">逐项核算两组记录 →</a></div>`;
   if(kind==='wake')return `<div class="woken"${before}>醒。</div>`;
   if(kind==='eq')return `<div class="math-display scroller"${before}><div>${B.math[x]}</div><a href="#read/${id}">（${h(no)}）</a></div>`;
+  if(kind==='said')return `<div class="said"${before}><div class="scroller">${B.math[rows]}</div><span>（${h(no)}）</span><p>${inline(x)}</p></div>`;
   if(kind==='talk')return `<div class="talk"${before}><b>${h(no)}</b><div>${inline(x)}</div></div>`;
   if(kind==='verse')return `<div class="verse${!no?' signature':''}${!x?' vacant':''}"${before}>${no?`<span class="ord">${no}</span>`:''}${inline(x)}</div>`;
   if(kind==='quote'){
@@ -280,7 +281,7 @@
    <aside class="chapterrail"><a class="to-toc" href="#book">${icon('back',15)} 全书目录</a>
    <nav aria-label="本章节次">${sectionList()}</nav>
    <div class="outlinks">${toolLink}<a href="${h(url('refs',{ch:u.id}))}">分章文献</a>
-    <a href="#index">书后索引</a>${download('hintlink','下载 PDF')}</div></aside>
+    <a href="#index">书后索引</a>${getbook('hintlink','下载 PDF','word')}</div></aside>
    <div class="readcol">
     <div class="readtools"><button class="dirbtn" aria-label="章节与工具">${icon('toc',18)}<span>${h(u.label||u.name.split('　')[0])}${icon('down',14)}</span></button>
      <div class="actions tight"><div id="paperloc"></div>${ib('search','检索','data-search',17)}${ib('text','字号与行距','id="size"',18)}<div id="markloc"></div>${ib('link','复制本段链接','id="share"',17)}</div>
@@ -325,7 +326,7 @@
   teardown(()=>{cancelAnimationFrame(ticket);clearTimeout(timer);$('#readbar').style.transform='scaleX(0)'});
   $('#share').onclick=()=>linkHere('#read/'+active);
   $('[data-closebook]').onclick=()=>window.scrollTo({top:0,behavior:'instant'});
-  $('.dirbtn').onclick=()=>modal('章节与工具',`<div class="readjump"><a class="to-toc" href="#book">${icon('left',15)} 全书目录</a>${sectionList()}<div class="actions">${toolLink} <a class="hintlink" href="${h(url('refs',{ch:u.id}))}">分章文献</a> ${download('hintlink','下载 PDF')}</div></div>`);
+  $('.dirbtn').onclick=()=>modal('章节与工具',`<div class="readjump"><a class="to-toc" href="#book">${icon('left',15)} 全书目录</a>${sectionList()}<div class="actions">${toolLink} <a class="hintlink" href="${h(url('refs',{ch:u.id}))}">分章文献</a> ${getbook('hintlink','下载 PDF','word')}</div></div>`);
   $('#size').onclick=()=>{
    let dlg=modal('阅读设置',`<div class="reading-controls"><label>字号 <input type="range" min="16" max="26" step="1" value="${sz}" id="rsize"><output>${sz}</output></label>
    <label>行距 <input type="range" min="1.7" max="2.4" step=".01" value="${sp}" id="rlead"><output>${sp}</output></label>
