@@ -91,7 +91,10 @@
 .origin-machine .actions{gap:9px 21px}
 .recital{grid-template-columns:minmax(305px,1fr) minmax(380px,1.3fr);border-block:1.5px solid var(--ink);gap:0;align-items:stretch}
 .try-human{padding:32px clamp(24px,3vw,52px) 32px 0}
-.try-human h2{font-size:24px}
+.try-human h3{font:600 21px/1.5 var(--song)}
+.machine-reads{margin:64px 0 18px;gap:12px 32px}
+.machine-reads h2{font-size:clamp(23px,2.2vw,35px)}
+.machine-reads .actions{gap:9px 21px}
 .machine-scope{padding-block:19px 17px;gap:6px}
 .machine-scope select{min-height:36px;font-size:14px;padding:6px 9px}
 .machine-job{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;color:var(--mid);margin:0 0 17px}
@@ -121,7 +124,7 @@
 #sequence small{font-size:13px;color:var(--mid)}
 .empty-chat{font-size:15px;padding:25px 0;color:var(--muted)}
 /* The skill to take away. Its proof of installation is itself an exchange, so it borrows the bubbles above. */
-.skill-take{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(280px,1fr);margin-top:64px;border:1px solid var(--line);outline:none}
+.skill-take{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(280px,1fr);border:1px solid var(--line)}
 .skill-words{padding:clamp(28px,3.4vw,54px) clamp(24px,3.4vw,58px)}
 .skill-words h2{font-size:clamp(27px,2.65vw,42px);margin:10px 0 14px}
 .skill-words p{font:500 17px/1.95 var(--song);max-width:37em}
@@ -188,7 +191,9 @@
  .uses-row>div:nth-child(3){grid-area:3/1/4/3;font-size:14px}
  .uses-row .ib{grid-area:1/2/3/3;border:1px solid var(--line)}
  .poem-seek,.usage-search{width:100%}
- .skill-take{grid-template-columns:minmax(0,1fr);margin-top:44px}
+ .skill-take{grid-template-columns:minmax(0,1fr)}
+ .collab .origin-machine{margin-bottom:24px}
+ .machine-reads{margin-top:46px}
  .skill-words .btn{width:100%}
  .learning .tab{font-size:13px;padding-inline:12px}
  .poem-head{padding-left:33px}

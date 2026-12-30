@@ -291,17 +291,23 @@
   return {lines,plan,brief:who==='text'?[quiet?'默做':'可交谈',question,active?'范围 '+(parts.join('、')||'待定'):'暂停',zone].filter(Boolean).join('　·　'):'借域试读　·　一种可能的回答'}
  }
 
- // The skill lives in its own repositories. A new release changes this line only.
- const SKILL={version:'v1.0',modules:45,cn:'https://github.com/rcswex/ai-wenyan/releases/tag/v1.0',en:'https://github.com/rcswex/en-aiwl/releases/tag/v1.0',how:'https://github.com/rcswex/ai-wenyan#安装方法'};
  function machine({p}){
   let keys={q:(p.get('q')||'').slice(0,64),cat:p.has('cat')?Math.round(clamp(p.get('cat'),-1,categories.length-1)):-1},msg=[],era=2050,who='text',demoIndex=0;
   let exact=!!keys.q,context=0;
   paint(`<div class="wrap subpage learning collab">
-  ${heading('AI 协作语域','协作文言 <small>机器话</small>','',top('machine'))}
-  <div class="origin-machine"><p>给文字 AI 的短令，前面商量过的事可以略去。<b>“报时”</b>两字只收回四个数字，双方也知道这说的是交期。面对人形 AI 或真人，借用这副口气，亲疏、褒贬又看场合。</p>
-  <div class="actions"><a href="#read/ch04~122" class="textlink">对人说机器话 ${icon('diag',14)}</a><a href="#read/ch16~7" class="textlink">协作文言怎样省字 ${icon('diag',14)}</a><a href="#read/apBs6" class="textlink">《我认得路》 ${icon('diag',14)}</a><button type="button" class="textlink" id="to-skill">装进自己的 AI ${icon('down',14)}</button></div></div>
+  ${heading('AI 协作语域','协作文言 <small>机器话</small>')}
+  <div class="origin-machine"><p>给文字 AI 的短令，前面商量过的事可以略去。<b>“报时”</b>两字只收回四个数字，双方也知道这说的是交期。面对人形 AI 或真人，借用这副口气，亲疏、褒贬又看场合。</p></div>
+  <section class="skill-take" aria-labelledby="take-title">
+   <div class="skill-words"><div class="over">协作文言技能　·　${L.skill.version}</div><h2 id="take-title">装进自己的 AI</h2>
+    <p>装好这套技能，便可以在自己的 AI 里直接用短令。下面用法表的 ${tableRows.length} 个基本命令都在其中，另有 ${L.skill.modules} 个模块命令，用来管理多项任务，记下哪些已经批准，哪些还在等答复。</p>
+    <div class="actions"><a class="btn fill large" href="${L.skill.cn}" target="_blank" rel="noopener noreferrer">安装协作文言技能 ${icon('diag',17)}</a><a class="textlink" href="${L.skill.how}" target="_blank" rel="noopener noreferrer">各种 AI 的安装方法 ${icon('diag',14)}</a></div>
+    <span class="epubline">英文版叫 <a href="${L.skill.en}" target="_blank" rel="noopener noreferrer" aria-label="安装英文版技能 AIWL ${L.skill.version}">AIWL</a>，命令全用英文</span></div>
+   <div class="skill-proof"><div class="packet-line">从简。</div><div class="response-line">诺。</div><p>装好以后先发这一句。AI 答一声“诺”，就可以用了。</p></div>
+  </section>
+  <div class="machine-reads row"><h2>先在这里试读</h2>
+  <div class="actions"><a href="#read/ch04~122" class="textlink">对人说机器话 ${icon('diag',14)}</a><a href="#read/ch16~7" class="textlink">协作文言怎样省字 ${icon('diag',14)}</a><a href="#read/apBs6" class="textlink">《我认得路》 ${icon('diag',14)}</a></div></div>
   <div id="recital" class="recital">
-   <div class="try-human"><div class="row"><h2>把话分几次说</h2><span class="tag">本机试读</span></div>
+   <div class="try-human"><div class="row"><h3>把话分几次说</h3><span class="tag">本机试读</span></div>
     <div class="row machine-scope"><div class="tabs">${[2035,2050].map(n=>`<button class="tab" data-era="${n}" aria-pressed="${n===era}">${n}</button>`).join('')}</div>
      <select id="address" aria-label="向谁说话"><option value="text">文字 AI</option><option value="avatar">人形 AI 面谈</option><option value="human">与人面谈</option></select></div>
     <label class="machine-job">先前约定的工作<select id="agreed">${options(contexts.map((v,i)=>[i,v[0]]),context)}</select></label>
@@ -314,13 +320,6 @@
    </div>
    <div class="message-stage"><div id="messages" aria-live="polite"></div><div id="sequence"></div></div>
   </div>
-  <section class="skill-take" id="take-skill" aria-labelledby="take-title" tabindex="-1">
-   <div class="skill-words"><div class="over">协作文言技能　·　${SKILL.version}</div><h2 id="take-title">装进自己的 AI</h2>
-    <p>装好这套技能，便可以在自己的 AI 里直接用短令。下面用法表的 ${tableRows.length} 个基本命令都在其中，另有 ${SKILL.modules} 个模块命令，用来管理多项任务，记下哪些已经批准，哪些还在等答复。</p>
-    <div class="actions"><a class="btn fill large" href="${SKILL.cn}" target="_blank" rel="noopener noreferrer">安装协作文言技能 ${icon('diag',17)}</a><a class="textlink" href="${SKILL.how}" target="_blank" rel="noopener noreferrer">各种 AI 的安装方法 ${icon('diag',14)}</a></div>
-    <span class="epubline">英文版叫 <a href="${SKILL.en}" target="_blank" rel="noopener noreferrer" aria-label="安装英文版技能 AIWL ${SKILL.version}">AIWL</a>，命令全用英文</span></div>
-   <div class="skill-proof"><div class="packet-line">从简。</div><div class="response-line">诺。</div><p>装好以后先发这一句。AI 答一声“诺”，就可以用了。</p></div>
-  </section>
   <div class="usage-head row"><div><div class="over">附录 A　·　${tableRows.length} 项</div><h2>协作文言（机器话）用法表</h2></div><a class="textlink" href="#read/apA~6">表与原注 ${icon('diag',14)}</a></div>
   <div class="usage-nav row"><div class="tabs">${['全部',...categories].map((t,i)=>`<button data-cat="${i-1}" class="tab">${t}</button>`).join('')}</div><div class="usage-search">${icon('search',16)}<input type="search" aria-label="查短令、话例或释义" id="check-word" value="${h(keys.q)}" maxlength="64" placeholder="查短令、话例或释义">${ib('cross','清空检索','id="clear-check"',16)}</div></div>
   <div class="usage-grid"></div>
@@ -364,7 +363,6 @@
   }
   function pick(w){keys.q=w;keys.cat=-1;search.value=w;filter(true)}
   search.oninput=()=>{keys.q=search.value.trim();filter()};
-  $('#to-skill').onclick=()=>{const el=$('#take-skill');el.scrollIntoView({block:'start'});el.focus({preventScroll:true})};
   $('#clear-check').onclick=()=>{keys.cat=-1;search.value=keys.q='';filter();search.focus()};
   $('#simulate').onclick=send;input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}};
   $('#agreed').onchange=e=>{context=+e.target.value;refit()};

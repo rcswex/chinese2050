@@ -41,9 +41,11 @@ window.Lab = (() => {
  function hash(){let t=location.hash.slice(1)||'home',j=t.indexOf('?'),r=j<0?t:t.slice(0,j),p=new URLSearchParams(j<0?'':t.slice(j+1)),[view,...args]=r.split('/').map(dec);return {view,args,p,path:r,full:'#'+t}}
  const sibling='../'+(cn?'ch-gen':'chinese2050')+'/index.html';
  const name=cn?'未来汉语':'字素生成', peer=cn?'意识生成器':'未来汉语',short=cn?'未来汉语':B.title;
- const nav=cn?[['home','首页'],['solid','凝实'],['atlas','语脉图'],['lex','词典'],['compose','试写'],['study','研习'],['book','读全书']]:
+ const nav=cn?[['home','首页'],['solid','凝实'],['atlas','语脉图'],['lex','词典'],['compose','试写'],['machine','协作文言'],['study','研习'],['book','读全书']]:
   [['home','字阵'],['nights','两夜'],['four','四字实验'],['clock','时钟'],['arc','双弧'],['study','研究室'],['book','读全书']];
- const alias={film:'nights',texture:'nights',cross:'book',measure:'study',read:'book',refs:'book',index:'book',figures:'book',examples:'lex',machine:'study',quiz:'study',compare:'study',units:'four',methods:'study',stages:'study',article:'study'};
+ const alias={film:'nights',texture:'nights',cross:'book',measure:'study',read:'book',refs:'book',index:'book',figures:'book',examples:'lex',quiz:'study',compare:'study',units:'four',methods:'study',stages:'study',article:'study'};
+ // The working language is also an installable skill, kept in its own repositories. A new release changes this line only.
+ const skill={version:'v1.0',modules:45,cn:'https://github.com/rcswex/ai-wenyan/releases/tag/v1.0',en:'https://github.com/rcswex/en-aiwl/releases/tag/v1.0',how:'https://github.com/rcswex/ai-wenyan#安装方法'};
  const registry=Object.create(null), titles=Object.create(null),clean=[];let turn=0,token=0,tt=0;
  function add(id,title,handler){registry[id]=handler;titles[id]=title}
  function teardown(fn){clean.push(fn)}
@@ -145,7 +147,7 @@ window.Lab = (() => {
   $('#menubtn').onclick=()=>modal(name,`<nav class="menu">${links}<a href="#shelf">书签与札记</a><a href="#index">全书索引</a><a href="#refs">参考文献</a><a href="#about">关于本站</a><a href="${sibling}">${peer} ${icon('diag')}</a></nav>`,{cls:'menu-pop'});
   updateCount();
   foot.innerHTML=`<div class="wrap footgrid"><a class="footbrand" href="#home"><img src="assets/icon.svg" alt="" width="28" height="28">${h(name)}</a>
-   <div class="footlinks"><a href="#book">全书目录</a><a href="#index">索引</a><a href="#figures">图表</a>${cn?'<a href="#solid">凝实</a>':''}<a href="#refs">参考文献</a><a href="#cross">两书互读</a><a href="#about">关于</a><a href="${sibling}">${peer} ${icon('diag',14)}</a></div>
+   <div class="footlinks"><a href="#book">全书目录</a><a href="#index">索引</a><a href="#figures">图表</a>${cn?'<a href="#solid">凝实</a><a href="#machine">协作文言</a>':''}<a href="#refs">参考文献</a><a href="#cross">两书互读</a><a href="#about">关于</a><a href="${sibling}">${peer} ${icon('diag',14)}</a></div>
    <small>陈文戈 著</small>${getbook('footdown','下载 PDF','word')}</div>`
  }
  function about(){
@@ -206,5 +208,5 @@ window.Lab = (() => {
   });
   window.addEventListener('hashchange',route);route()
  }
- return {B,R,cn,root,$,$$,main,popup,foot,h,xml,pad,clamp,uniq,sum,norm,han,icon,ib,get,set,dec,url,hash,sibling,name,peer,short,add,on,teardown,onceReady,paint,setTitle,navTo,replace,say,modal,close,copy,linkHere,file,heading,pill,download,epub,getbook,pdf,pdfPage,groupBy,options,markBtn,boot,route}
+ return {skill,B,R,cn,root,$,$$,main,popup,foot,h,xml,pad,clamp,uniq,sum,norm,han,icon,ib,get,set,dec,url,hash,sibling,name,peer,short,add,on,teardown,onceReady,paint,setTitle,navTo,replace,say,modal,close,copy,linkHere,file,heading,pill,download,epub,getbook,pdf,pdfPage,groupBy,options,markBtn,boot,route}
 })();

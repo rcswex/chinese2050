@@ -277,3 +277,17 @@
 }
 /* 指向未上线站点的入口 */
 a[data-soon],a[data-soon]:hover{opacity:.42;color:inherit;cursor:not-allowed;text-decoration:none}
+/* Collaborative Wenyan on the front page. The same deep green as the poem sheet in 研习, in both styles. */
+.work-band{--accent:#82ff9e;--brand:#82ff9e;background:#06392b;color:#f3fff3}
+.work-hall{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,1fr);gap:clamp(36px,8vw,130px);align-items:center;padding-block:clamp(54px,6.4vw,104px)}
+.work-band .over,.work-band .hall-title,.work-band .hall-title:hover{color:#82ff9e}
+.work-band .hall-title h2{color:#f3fff3}
+.work-words p{font:400 clamp(17px,1.35vw,21px)/1.95 var(--song);max-width:27em;margin:14px 0 28px}
+.work-band .btn{border-color:#82ff9e80;color:#f3fff3}
+.work-band .btn.fill{background:#82ff9e;border-color:#82ff9e;color:#052419}
+.work-band .btn:not([disabled]):is(:hover,:focus-visible){border-color:#fff;color:#fff}
+.work-band .btn.fill:not([disabled]):is(:hover,:focus-visible){background:#d2ffdc;border-color:#d2ffdc;color:#052419}
+.work-talk{display:flex;flex-direction:column;align-items:flex-end;gap:13px;font:600 clamp(20px,1.9vw,29px)/1.7 var(--song)}
+.work-talk span{padding:7px 24px;background:#f3fff3;color:#06392b;border-radius:14px 14px 0 14px}
+.work-talk b{align-self:flex-start;font:400 clamp(26px,2.6vw,40px)/1.5 var(--mono);padding:7px 26px;border:1px solid #82ff9e80;color:#82ff9e;border-radius:14px 14px 14px 0}
+@media(max-width:710px){.work-hall{grid-template-columns:minmax(0,1fr);gap:34px}.work-talk{gap:10px}}

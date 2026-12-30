@@ -78,7 +78,16 @@
       ${art}
     </div>
    </section>`;
-  const more=`<section class="feature-band"><div class="wrap main-hall">
+  const more=`<section class="work-band"><div class="wrap work-hall">
+    <div class="work-words">
+     <div class="over">与 AI 一起做事</div>
+     <a href="#machine" class="hall-title"><h2>协作文言</h2> ${icon('diag',30)}</a>
+     <p>范围、先后、要不要请示，各用两三个字交代。80 个短令可以在本站试读，也可以装进自己的 AI。</p>
+     <div class="actions"><a class="btn fill large" href="#machine">试读短令 ${icon('right')}</a><a class="btn large" href="${L.skill.cn}" target="_blank" rel="noopener noreferrer">安装技能 ${L.skill.version} ${icon('diag',17)}</a></div>
+    </div>
+    <a class="work-talk" href="#machine" aria-label="试读协作文言"><span>从简</span><span>后，仅美东</span><span>报时</span><b>12:15</b></a>
+   </div></section>
+   <section class="feature-band"><div class="wrap main-hall">
     <div class="solid-aisle">
       <div class="over">七幅交互图</div>
       <a href="#solid" class="hall-title"><h2>凝实</h2> ${icon('diag',30)}</a>
