@@ -145,6 +145,7 @@ table{border-collapse:collapse;border-spacing:0;text-align:left;width:100%}
 .tab-data th:first-child{min-width:5.5em}
 #b-ch08t3 .tab-data th:first-child{min-width:12em}
 .table-view .tab-data td,.table-view .tab-data th{white-space:normal}
+.tab-data td:has(>a.see){overflow-wrap:normal;word-break:normal}
 .chapterbody>figure {max-width:100%}
 .chapterbody>.math-display.located{box-shadow:none}
 .chapterbody>p code{white-space:normal}
@@ -269,7 +270,7 @@ table{border-collapse:collapse;border-spacing:0;text-align:left;width:100%}
  .chapterbody>blockquote{padding-inline:1em .1em}
  .chapterbody>.s-title{font-size:1.15em}
  .chapterbody>.s-title a small{font-size:.91em}
- .chapterbody .talk{grid-template-columns:3em minmax(0,1fr);gap:.5em}
+ .chapterbody .talk{grid-template-columns:3.5em minmax(0,1fr);gap:.5em}
  .chapterbody .verse{padding-left:2.1em;font-size:.98em}
  .chapterbody .verse .ord{min-width:2em}
  .tab-data{font-size:.85em}
