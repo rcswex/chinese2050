@@ -120,6 +120,16 @@
 #sequence div{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--tint);font-size:14px;margin-bottom:6px}
 #sequence small{font-size:13px;color:var(--mid)}
 .empty-chat{font-size:15px;padding:25px 0;color:var(--muted)}
+/* The skill to take away. Its proof of installation is itself an exchange, so it borrows the bubbles above. */
+.skill-take{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(280px,1fr);margin-top:64px;border:1px solid var(--line);outline:none}
+.skill-words{padding:clamp(28px,3.4vw,54px) clamp(24px,3.4vw,58px)}
+.skill-words h2{font-size:clamp(27px,2.65vw,42px);margin:10px 0 14px}
+.skill-words p{font:500 17px/1.95 var(--song);max-width:37em}
+.skill-words .actions{margin-top:25px;gap:12px 26px}
+.skill-words .actions+.epubline{margin:12px 0 0;font-size:14px}
+.skill-proof{background:var(--wash);padding:clamp(28px,3.4vw,54px) clamp(24px,3vw,50px);display:flex;flex-direction:column;justify-content:center;gap:13px}
+.skill-proof .packet-line,.skill-proof .response-line{font-size:clamp(21px,1.9vw,29px);padding:8px 24px;margin-block:0}
+.skill-proof p{font:14px/1.85 var(--sans);color:var(--mid);margin-top:14px}
 .usage-head{margin:65px 0 20px}
 .usage-head h2{font-size:clamp(23px,2.2vw,35px)}
 .usage-search input{width:181px}
@@ -178,6 +188,8 @@
  .uses-row>div:nth-child(3){grid-area:3/1/4/3;font-size:14px}
  .uses-row .ib{grid-area:1/2/3/3;border:1px solid var(--line)}
  .poem-seek,.usage-search{width:100%}
+ .skill-take{grid-template-columns:minmax(0,1fr);margin-top:44px}
+ .skill-words .btn{width:100%}
  .learning .tab{font-size:13px;padding-inline:12px}
  .poem-head{padding-left:33px}
  .poem-body button{grid-template-columns:22px 1fr;gap:10px}
