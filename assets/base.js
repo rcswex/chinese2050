@@ -45,7 +45,7 @@ window.Lab = (() => {
   [['home','字阵'],['nights','两夜'],['four','四字实验'],['clock','时钟'],['arc','双弧'],['study','研究室'],['book','读全书']];
  const alias={film:'nights',texture:'nights',cross:'book',measure:'study',read:'book',refs:'book',index:'book',figures:'book',examples:'lex',quiz:'study',compare:'study',units:'four',methods:'study',stages:'study',article:'study'};
  // The working language is also an installable skill, kept in its own repositories. A new release changes this line only.
- const skill={version:'v1.1.2',modules:58,cn:'https://github.com/rcswex/ai-wenyan/releases/tag/v1.1.2',en:'https://github.com/rcswex/en-aiwl/releases/tag/v1.1.2',how:'https://github.com/rcswex/ai-wenyan#安装方法'};
+ const skill={version:'v1.1.3',modules:60,cn:'https://github.com/rcswex/ai-wenyan/releases/tag/v1.1.3',en:'https://github.com/rcswex/en-aiwl/releases/tag/v1.1.3',how:'https://github.com/rcswex/ai-wenyan#安装方法'};
  const registry=Object.create(null), titles=Object.create(null),clean=[];let turn=0,token=0,tt=0;
  function add(id,title,handler){registry[id]=handler;titles[id]=title}
  function teardown(fn){clean.push(fn)}
