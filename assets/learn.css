@@ -227,3 +227,11 @@
  .machine-scope select{font-size:13px}
  .poem-small span{font-size:12px}
 }
+@media(max-width:800px){
+ .learning .pagehead .tabs{margin-left:0}
+ .twenty a{min-height:38px;display:grid;place-items:center}
+}
+@media(max-width:415px){
+ .question-ornament i{font-size:12px}
+ .learning .pagehead .tab{font-size:13px;padding-inline:8px}
+}

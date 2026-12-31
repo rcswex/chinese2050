@@ -1,7 +1,7 @@
 /* The two models share a camera. The words remain real, selectable Chinese type. */
 'use strict';
 ((L)=>{
- const {B,$,$$,h,pad,icon,on,paint,download,epub,getbook,add,url,get,set,modal,root,pdf}=L;
+ const {B,$,$$,h,pad,icon,on,paint,download,epub,getbook,add,url,get,set,modal,root,main,pdf}=L;
  const D=FutureLexiconData,J=FolioData.jacket;
  const lex=word=>{let x=D.entries.find(x=>x.head===word);return x?'#lex/'+x.id:url('lex',{q:word})};
  const isInk=()=>root.dataset.folio==='ink';
@@ -19,17 +19,6 @@
   change(get('view')==='ink',false);
   toggle.onclick=()=>change(!isInk(),true)
  }
- // Locations on the model's square, in the order of the original jacket inventory.
- const positions=[
-   [17,13,2.3],[29,9,2.8],[71,8,2.4],[83,15,2.2],
-   [8,25,2.8],[31,19,3.2],[75,22,3.6],[91,28,2.6],
-   [82,32,2.3],[23,31.8,8.6],[11,40,2.3],[29,42,2.7],
-   [57,28,2.45],[74,43,8.5],[78,53,3],[91,49,2.45],
-   [21,47.5,2.8],[14,55,3.65],[30,54,2.25],[69,57,3.3],
-   [8,62,2.5],[28,64,4],[89,60,2.9],[44,49,2.45],
-   [55,68,7.35],[23,74,2.75],[82,72,3.5],[38,81,3.25],
-   [61,78,2.5],[14,84,2.8],[72,84,3.1],[50,89,2.45],[90,81,2.6]
- ];
  function jacket(index=9,all=false){
   function list(){
    const d=modal('封面上的 33 个词',`<div class="j-words">${J.map(([w],i)=>`<button data-go-word="${i}" aria-pressed="${i===index}">${w}</button>`).join('')}</div><div class="j-reading" aria-live="polite"></div>`,{cls:'j-window'});
@@ -50,34 +39,9 @@
   }
   list()
  }
+ // The opening screen is part of index.html, so it shows before the data arrives. Keep that copy for later visits.
+ const opening=$('.splash',main).outerHTML;
  function home(){
-  const art=J.map(([word,role],i)=>{
-   let [x,y,s]=positions[i];
-   return `<button class="peak ${role}" data-jacket="${i}" aria-label="读封面词，${word}" style="--x:${x}%;--y:${y}%;--size:${s}cqw"><span>${word}</span></button>`
-  }).join('');
-  const lead=`<section class="splash wrap">
-    <div class="hero-content">
-      <div class="byline">陈文戈 著<i></i>第二版</div>
-      <h1>未来汉语</h1>
-      <h2>2050 年中文推演</h2>
-      <p>语言是活的，然而我们可以预演语言。</p>
-      <div class="actions"><a class="btn fill large" href="#compose">试写一句 ${icon('right')}</a>${getbook('btn large')}</div>
-      <div class="book-jump"><a href="#book">${icon('book',17)} 在线阅读</a><i></i><button id="j-index">封面 33 词 ${icon('diag',14)}</button></div>
-    </div>
-    <div class="splashart" role="group" aria-label="封面词云，点选一个词读用法">
-      <img class="j-model" src="assets/folio/${isInk()?'ink':'paper'}.png" alt="背对读者的白色模型，右半身化为蓝色网格" fetchpriority="high" width="1254" height="1254">
-      <svg class="j-trails" viewBox="0 0 640 640" fill="none" aria-hidden="true">
-       <g stroke="currentColor" stroke-width=".68">
-        <path d="M54 300C80 70 466 -3 602 182" stroke-dasharray="2 6"/>
-        <path d="M28 390 Q37 459 175 483M471 118Q558 135 597 185M524 365Q635 323 606 227"/>
-        <ellipse cx="327" cy="295" rx="301" ry="119" stroke-dasharray="1 6" transform="rotate(-12 327 295)"/>
-        <path d="M72 424C226 575 526 510 595 413M55 288Q43 208 157 138" stroke-dasharray="2 6"/>
-       </g>
-       <g fill="currentColor"><circle cx="524" cy="365" r="2.8"/><circle cx="471" cy="118" r="2"/><circle cx="175" cy="483" r="2.5"/><circle cx="157" cy="138" r="3"/><circle cx="55" cy="288" r="2.1"/></g>
-      </svg>
-      ${art}
-    </div>
-   </section>`;
   const more=`<section class="work-band"><div class="wrap work-hall">
     <div class="work-words">
      <div class="over">与 AI 一起做事</div>
@@ -114,10 +78,14 @@
      <div class="actions"><a class="btn fill" href="#book">全书目录 ${icon('right',17)}</a>${download()}<span class="micro">${B.pages} 页 · ${(B.byteSize/1e6).toFixed(1)} MB</span></div>${epub('full')}
      <a class="textlink companion" href="${L.sibling}">互读《意识生成器》${icon('diag',17)}</a>
     </div></section>`;
-  paint(lead+more);
+  if($('.splash',main))main.insertAdjacentHTML('beforeend',more);else paint(opening+more);
+  const model=$('.j-model'),view=()=>'assets/folio/'+(isInk()?'ink':'paper')+'.webp';
+  if(model.getAttribute('src')!==view())model.src=view();
+  const recent=get('lastRead'),reading=$('.book-jump a');
+  if(recent){reading.href=recent.path;reading.classList.add('go-on');reading.title='上次读到　'+recent.title;$('span',reading).innerHTML='接着读　<b>'+h(recent.title.replace(/　/g,' '))+'</b>'}
   $$('#main [data-jacket]').forEach(a=>a.onclick=()=>jacket(+a.dataset.jacket));
   $('#j-index').onclick=()=>jacket(9,true);
-  on(document,'foliochange',()=>$('.j-model').src='assets/folio/'+(isInk()?'ink':'paper')+'.png');
+  on(document,'foliochange',()=>$('.j-model').src=view());
   const map=$('.hall-map');
   $$('[data-focus-plate]').forEach(el=>{
     const light=()=>map.dataset.lit=el.dataset.focusPlate,off=()=>delete map.dataset.lit;

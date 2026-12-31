@@ -243,3 +243,19 @@ dialog::backdrop{background:rgba(10,17,23,.43);backdrop-filter:blur(4px)}
 .footgrid .getbook{justify-self:end;align-items:flex-end;gap:0}
 .footgrid .getbook .epubline{font-size:12px}
 @media(max-width:760px){.epubline a{padding-block:9px}.footgrid .getbook{justify-self:start;align-items:flex-start}.footgrid .getbook .epubline{padding-left:26px}}
+/* The header keeps its height before the scripts arrive. Pages other than the first wait without showing it. */
+#top{min-height:var(--top);transition:transform .22s var(--ease)}
+.opening-page{display:none;padding-top:17vh;color:var(--muted);font-size:14px}
+[data-pre] .splash{display:none}
+[data-pre] .opening-page{display:block}
+[data-pre] #foot{visibility:hidden}
+.empty>.actions{justify-content:center;margin-top:18px}
+/* Fingers need more room than a pointer. */
+@media(pointer:coarse){
+ .hintlink,.textlink{min-height:40px}
+ .actions .hintlink,.actions .textlink{padding-inline:2px}
+ .footlinks{row-gap:0}.footlinks a{display:inline-flex;align-items:center;gap:4px;min-height:40px}
+ .tab{min-height:40px}
+ .micro .hintlink,p .hintlink,p .textlink{min-height:0}
+ summary{padding-block:7px}
+}

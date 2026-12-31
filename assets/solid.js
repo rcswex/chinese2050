@@ -400,7 +400,7 @@
  }
  const srcOf=id=>'assets/folio/'+pad(id)+'.png';
  const artLink=(id,label='保存原图')=>`<a class="textlink" href="${srcOf(id)}" download="${pad(id)}-${plans[id-1].name}.png">${icon('download',16)}${label}</a>`;
- const original=(id,lazy=false)=>`<img src="${srcOf(id)}" width="${jacket.panels[id-1][1]}" height="${jacket.panels[id-1][2]}" alt="原图 ${pad(id)}　${plans[id-1].name}" draggable="false" ${lazy?'loading="lazy"':''}>`;
+ const original=(id,lazy=false)=>`<img src="${srcOf(id).replace('.png','.webp')}" width="${jacket.panels[id-1][1]}" height="${jacket.panels[id-1][2]}" alt="原图 ${pad(id)}　${plans[id-1].name}" draggable="false" ${lazy?'loading="lazy"':''}>`;
  const pickPoster=(n,i)=>L.navTo(n?'#solid/'+plans[n-1].key+(i!=null?'?at='+i:''):'#solid');
  const activate=(box,fn)=>{
    let keyPin=null;

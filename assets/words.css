@@ -184,3 +184,16 @@
 }
 .empty .actions{justify-content:center;margin-top:18px}
 .leadex .provenance{font-size:1.05em;opacity:1;margin:0 .1em}
+.to-list{display:none}
+@media(max-width:760px){
+ .to-list{display:flex;min-height:44px;margin:22px auto 0;padding-inline:18px;border:1px solid var(--line);border-radius:var(--btn);font-size:14px}
+ .word-side,#leaf{scroll-margin-top:0}
+ .word-alpha{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:2px;width:100%;overflow:visible}
+ .word-alpha[hidden]{display:none}
+ .word-alpha button{padding:0;min-height:36px;text-align:center}
+ .word-results{height:clamp(190px,30svh,300px)}
+ .word-results button{min-height:46px}
+ .word-tab small,.word-results small,.atlaslegend,.atlaslegend .hintlink,.atlas-tools .tab,.atlas-tools .micro{font-size:13px}
+ .atlas-tools .ib{height:38px;width:36px}
+}
+@media(max-width:395px){.atlaslegend>span{font-size:12px}.atlas-tools .ib{width:32px}}

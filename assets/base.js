@@ -45,7 +45,7 @@ window.Lab = (() => {
   [['home','字阵'],['nights','两夜'],['four','四字实验'],['clock','时钟'],['arc','双弧'],['study','研究室'],['book','读全书']];
  const alias={film:'nights',texture:'nights',cross:'book',measure:'study',read:'book',refs:'book',index:'book',figures:'book',examples:'lex',quiz:'study',compare:'study',units:'four',methods:'study',stages:'study',article:'study'};
  // The working language is also an installable skill, kept in its own repositories. A new release changes this line only.
- const skill={version:'v1.1.1',modules:55,cn:'https://github.com/rcswex/ai-wenyan/releases/tag/v1.1.1',en:'https://github.com/rcswex/en-aiwl/releases/tag/v1.1.1',how:'https://github.com/rcswex/ai-wenyan#安装方法'};
+ const skill={version:'v1.1.2',modules:58,cn:'https://github.com/rcswex/ai-wenyan/releases/tag/v1.1.2',en:'https://github.com/rcswex/en-aiwl/releases/tag/v1.1.2',how:'https://github.com/rcswex/ai-wenyan#安装方法'};
  const registry=Object.create(null), titles=Object.create(null),clean=[];let turn=0,token=0,tt=0;
  function add(id,title,handler){registry[id]=handler;titles[id]=title}
  function teardown(fn){clean.push(fn)}
@@ -53,8 +53,18 @@ window.Lab = (() => {
  function onceReady(fn){let id=turn;Promise.resolve(document.fonts?.ready).then(()=>{if(id===turn)fn()})}
  function paint(html){main.innerHTML=html}
  function setTitle(s){document.title=(s?s+' · ':'')+B.title+' · 陈文戈'}
- function navTo(s){if(location.hash===s){route()}else location.hash=s}
- function replace(s){history.replaceState(null,'',s)}
+ function navTo(s){if(location.hash===s){route(true)}else location.hash=s}
+ function replace(s){history.replaceState(history.state,'',s)}
+ // Every history entry remembers where the reader stood. Back, forward and reload return there; a fresh link starts at its target.
+ const spots=(()=>{try{return new Map(JSON.parse(sessionStorage.getItem(group+'spots'))||[])}catch{return new Map}})();
+ let standing='',back=null;
+ function leave(){if(standing){spots.delete(standing);spots.set(standing,Math.round(scrollY));while(spots.size>80)spots.delete(spots.keys().next().value)}}
+ function arrive(fresh){
+  let key=history.state?.spot;
+  if(!key){key=Date.now().toString(36)+Math.random().toString(36).slice(2,6);history.replaceState({spot:key},'')}
+  standing=key;back=fresh?null:spots.get(key)??null
+ }
+ const returning=()=>back!==null;
  function say(t){const box=$('#toast');box.textContent=t;box.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>box.classList.remove('show'),2450)}
  function close(){if(popup.open)popup.close();popup.innerHTML=''}
  function modal(title,html,opts={}){
@@ -176,17 +186,21 @@ window.Lab = (() => {
     <h2>字形与版面</h2><p>思源宋体、思源黑体、CMU、Source Code Pro、EB Garamond、霞鹜拼音、Shippori Mincho 和 New Computer Modern Math。字体随本地版本提供，详见<a href="fonts/README.md">字体及许可</a>。正文、图版和试写另有著作权。</p>
     <p class="micro">随站 PDF　SHA-256<br>${h(B.digest)}</p></article></section>`)
  }
- function route(){
+ function route(fresh=false){
   if(location.hash==='#main'){replace('#home')}
-  close();turn++;while(clean.length){try{clean.pop()()}catch(err){console.error(err)}}
+  leave();arrive(fresh);close();turn++;while(clean.length){try{clean.pop()()}catch(err){console.error(err)}}
   let ctx=hash(),id=ctx.view||'home';root.dataset.page=id;
   $('#readbar').style.transform='scaleX(0)';setTitle(titles[id]);
   $$('nav [data-page]',top).forEach(el=>{if(el.dataset.page===(alias[id]||id))el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});
-  main.className='';main.removeAttribute('style');main.innerHTML='';window.scrollTo({top:0,left:0,behavior:'instant'});
-  if(!(id in registry)){paint(`<div class="wrap empty"><h1>没有这一页</h1><a href="#home" class="textlink">回到首页 ${icon('right')}</a></div>`);return}
+  root.classList.remove('tuck');const ready=turn===1&&id==='home'&&!!$('.splash',main);delete root.dataset.pre;
+  main.className='';main.removeAttribute('style');if(!ready)main.innerHTML='';window.scrollTo({top:0,left:0,behavior:'instant'});
+  if(!(id in registry)){paint(`<div class="wrap empty"><h1>没有这一页</h1><div class="actions"><a href="#home" class="btn small">回到首页</a><a href="#book" class="btn small">全书目录</a><button type="button" class="btn small" data-search>全站检索</button></div></div>`);return}
   registry[id](ctx);
+  if(back!==null){const y=back,now=turn;window.scrollTo({top:y,behavior:'instant'});const at=scrollY;onceReady(()=>{if(now===turn&&Math.abs(scrollY-at)<4)window.scrollTo({top:y,behavior:'instant'})})}
   if(document.activeElement===document.body)main.focus({preventScroll:true})
  }
+ let picked='';
+ const chosen=()=>{const s=getSelection(),t=String(s||'').replace(/\s+/g,' ').trim();return t&&t.length<=24&&main.contains(s.anchorNode)?t:''};
  function boot(){
   if('scrollRestoration'in history)history.scrollRestoration='manual';
   bar();add('shelf','书签与札记',bookmarks);add('about','关于',about);
@@ -195,18 +209,22 @@ window.Lab = (() => {
    if(location.protocol==='file:'&&el.matches('a[download][href="pdf/book.pdf"]')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){e.preventDefault();saveLocalBook();return}
    if(el.matches('.skip')){e.preventDefault();main.focus({preventScroll:true});window.scrollTo({top:0,left:0,behavior:'instant'});return}
    if(el.hasAttribute('data-mark')){e.preventDefault();changeMark(markItem(el));return}
-   if(el.matches('[data-search]')){Lab.search();return}
+   if(el.matches('[data-search]')){Lab.search(picked||chosen());picked='';return}
    if(el.matches('[data-copy]')){copy(el.dataset.copy);return}
    if(el.matches('a[href^="#"]')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
     if(popup.open)close();
-    if(el.hash===location.hash){e.preventDefault();route()}
+    if(el.hash===location.hash){e.preventDefault();route(true)}
    }
   });
   document.addEventListener('keydown',e=>{
    if(e.isComposing||e.keyCode===229||popup.open||e.target.closest('input,select,textarea,[contenteditable]'))return;
-   if(e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')){e.preventDefault();Lab.search()}
+   if(e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')){e.preventDefault();Lab.search(chosen())}
   });
-  window.addEventListener('hashchange',route);route()
+  window.addEventListener('hashchange',()=>route());
+  window.addEventListener('pagehide',()=>{leave();try{sessionStorage.setItem(group+'spots',JSON.stringify([...spots]))}catch{}});
+  // Selected words go straight into the search box.
+  document.addEventListener('pointerdown',e=>{if(e.target.closest?.('[data-search]'))picked=chosen()},{capture:true,passive:true});
+  route()
  }
- return {skill,B,R,cn,root,$,$$,main,popup,foot,h,xml,pad,clamp,uniq,sum,norm,han,icon,ib,get,set,dec,url,hash,sibling,name,peer,short,add,on,teardown,onceReady,paint,setTitle,navTo,replace,say,modal,close,copy,linkHere,file,heading,pill,download,epub,getbook,pdf,pdfPage,groupBy,options,markBtn,boot,route}
+ return {skill,B,R,cn,root,$,$$,main,popup,foot,h,xml,pad,clamp,uniq,sum,norm,han,icon,ib,get,set,dec,url,hash,sibling,name,peer,short,add,on,teardown,onceReady,returning,paint,setTitle,navTo,replace,say,modal,close,copy,linkHere,file,heading,pill,download,epub,getbook,pdf,pdfPage,groupBy,options,markBtn,boot,route}
 })();

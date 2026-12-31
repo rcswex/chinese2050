@@ -11,7 +11,9 @@
 <title>未来汉语：2050年中文推演 · 陈文戈</title>
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem('fc2050.view')==='"ink"'){document.documentElement.dataset.folio='ink';document.querySelector('meta[name="theme-color"]').content='#030504'}}catch{}</script>
+<script>if(!/^(#home|#main|#)?$/.test(location.hash))document.documentElement.dataset.pre='page'</script>
 <link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/opening.css">
 <link rel="stylesheet" href="assets/read.css">
 <link rel="stylesheet" href="assets/future.css">
 <link rel="stylesheet" href="assets/words.css">
@@ -40,16 +42,38 @@
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
-<header id="top"></header>
+<header id="top"><div class="wrap topbar"><a class="brand" href="#home"><img src="assets/icon.svg" alt="" width="35" height="35"><span>未来汉语</span></a>
+   <nav aria-label="主导航"><a href="#home" data-page="home">首页</a><a href="#solid" data-page="solid">凝实</a><a href="#atlas" data-page="atlas">语脉图</a><a href="#lex" data-page="lex">词典</a><a href="#compose" data-page="compose">试写</a><a href="#machine" data-page="machine">协作文言</a><a href="#study" data-page="study">研习</a><a href="#book" data-page="book">读全书</a></nav>
+   <div class="utils"><button id="style-choice" type="button" aria-label="当前为纸张式，切换为炫酷式" title="当前为纸张式，切换为炫酷式" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"></path></svg><span>炫酷式</span></button><button type="button" class="ib" title="全站检索  /" aria-label="全站检索  /" data-search=""><svg class="ico i-search" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 10.5a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM16 16l5 5"></path></svg></button>
+    <a id="pins" class="ib" href="#shelf" aria-label="书签与札记" title="书签与札记"><svg class="ico i-mark" aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-4.5L5 21Z"></path></svg></a>
+    <a class="peer" href="../ch-gen/index.html">意识生成器 <svg class="ico i-diag" aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><button type="button" class="ib" title="展开导航" aria-label="展开导航" id="menubtn"><svg class="ico i-menu" aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button></div></div><div id="readbar" style="transform: scaleX(0);"></div></header>
 <main id="main" tabindex="-1">
- <article class="boot wrap">
-  <img src="assets/icon.svg" width="48" height="48" alt="">
-  <h1>未来汉语：2050年中文推演</h1>
-  <p>陈文戈 著</p>
-  <noscript><p>启用 JavaScript 可在本地查阅与操作。也可以直接阅读完整 PDF。</p></noscript>
-  <a class="btn fill" href="pdf/book.pdf" download="《未来汉语：2050年中文推演》陈文戈.pdf">免费下载 PDF</a>
-  <p class="epubline">在手机或阅读器上看，可以用 <a href="epub/book.epub" download="《未来汉语：2050年中文推演》陈文戈.epub">epub</a></p>
- </article>
+ <!--opening--><section class="splash wrap">
+    <div class="hero-content">
+      <div class="byline">陈文戈 著<i></i>第二版</div>
+      <h1>未来汉语</h1>
+      <h2>2050 年中文推演</h2>
+      <p>语言是活的，然而我们可以预演语言。</p>
+      <div class="actions"><a class="btn fill large" href="#compose">试写一句 <svg class="ico i-right" aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"></path></svg></a><span class="getbook"><a href="pdf/book.pdf" class="btn large" download="《未来汉语：2050年中文推演》陈文戈.pdf"><svg class="ico i-download" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 14v6h16v-6"></path></svg>免费下载 PDF</a><span class="epubline">也可以用 <a href="epub/book.epub" download="《未来汉语：2050年中文推演》陈文戈.epub" aria-label="下载 epub">epub</a>，8.1 MB</span></span></div>
+      <div class="book-jump"><a href="#book"><svg class="ico i-book" aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q9 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2Zm0 0v15"></path></svg> <span>在线阅读</span></a><i></i><button id="j-index">封面 33 词 <svg class="ico i-diag" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></button></div>
+    </div>
+    <div class="splashart" role="group" aria-label="封面词云，点选一个词读用法">
+      <img class="j-model" src="assets/folio/paper.webp" alt="背对读者的白色模型，右半身化为蓝色网格" fetchpriority="high" width="1254" height="1254">
+      <svg class="j-trails" viewBox="0 0 640 640" fill="none" aria-hidden="true">
+       <g stroke="currentColor" stroke-width=".68">
+        <path d="M54 300C80 70 466 -3 602 182" stroke-dasharray="2 6"></path>
+        <path d="M28 390 Q37 459 175 483M471 118Q558 135 597 185M524 365Q635 323 606 227"></path>
+        <ellipse cx="327" cy="295" rx="301" ry="119" stroke-dasharray="1 6" transform="rotate(-12 327 295)"></ellipse>
+        <path d="M72 424C226 575 526 510 595 413M55 288Q43 208 157 138" stroke-dasharray="2 6"></path>
+       </g>
+       <g fill="currentColor"><circle cx="524" cy="365" r="2.8"></circle><circle cx="471" cy="118" r="2"></circle><circle cx="175" cy="483" r="2.5"></circle><circle cx="157" cy="138" r="3"></circle><circle cx="55" cy="288" r="2.1"></circle></g>
+      </svg>
+      <button class="peak far" data-jacket="0" aria-label="读封面词，神游" style="--x:17%;--y:13%;--size:2.3cqw"><span>神游</span></button><button class="peak mid" data-jacket="1" aria-label="读封面词，试活" style="--x:29%;--y:9%;--size:2.8cqw"><span>试活</span></button><button class="peak mid" data-jacket="2" aria-label="读封面词，认人句" style="--x:71%;--y:8%;--size:2.4cqw"><span>认人句</span></button><button class="peak far" data-jacket="3" aria-label="读封面词，留生" style="--x:83%;--y:15%;--size:2.2cqw"><span>留生</span></button><button class="peak far" data-jacket="4" aria-label="读封面词，软约" style="--x:8%;--y:25%;--size:2.8cqw"><span>软约</span></button><button class="peak mid" data-jacket="5" aria-label="读封面词，回纸" style="--x:31%;--y:19%;--size:3.2cqw"><span>回纸</span></button><button class="peak mid" data-jacket="6" aria-label="读封面词，凝虚" style="--x:75%;--y:22%;--size:3.6cqw"><span>凝虚</span></button><button class="peak near" data-jacket="7" aria-label="读封面词，预过" style="--x:91%;--y:28%;--size:2.6cqw"><span>预过</span></button><button class="peak far" data-jacket="8" aria-label="读封面词，冰蓝柔韧" style="--x:82%;--y:32%;--size:2.3cqw"><span>冰蓝柔韧</span></button><button class="peak lead" data-jacket="9" aria-label="读封面词，预活" style="--x:23%;--y:31.8%;--size:8.6cqw"><span>预活</span></button><button class="peak mid" data-jacket="10" aria-label="读封面词，亲想" style="--x:11%;--y:40%;--size:2.3cqw"><span>亲想</span></button><button class="peak mid" data-jacket="11" aria-label="读封面词，落声" style="--x:29%;--y:42%;--size:2.7cqw"><span>落声</span></button><button class="peak far" data-jacket="12" aria-label="读封面词，真真了" style="--x:57%;--y:28%;--size:2.45cqw"><span>真真了</span></button><button class="peak lead" data-jacket="13" aria-label="读封面词，舒嫩" style="--x:74%;--y:43%;--size:8.5cqw"><span>舒嫩</span></button><button class="peak mid" data-jacket="14" aria-label="读封面词，破壳" style="--x:78%;--y:53%;--size:3cqw"><span>破壳</span></button><button class="peak far" data-jacket="15" aria-label="读封面词，识海" style="--x:91%;--y:49%;--size:2.45cqw"><span>识海</span></button><button class="peak mid" data-jacket="16" aria-label="读封面词，想" style="--x:21%;--y:47.5%;--size:2.8cqw"><span>想</span></button><button class="peak near" data-jacket="17" aria-label="读封面词，游游地酥" style="--x:14%;--y:55%;--size:3.65cqw"><span>游游地酥</span></button><button class="peak far" data-jacket="18" aria-label="读封面词，退润" style="--x:30%;--y:54%;--size:2.25cqw"><span>退润</span></button><button class="peak mid" data-jacket="19" aria-label="读封面词，软看" style="--x:69%;--y:57%;--size:3.3cqw"><span>软看</span></button><button class="peak far" data-jacket="20" aria-label="读封面词，预悔" style="--x:8%;--y:62%;--size:2.5cqw"><span>预悔</span></button><button class="peak near" data-jacket="21" aria-label="读封面词，凝实" style="--x:28%;--y:64%;--size:4cqw"><span>凝实</span></button><button class="peak mid" data-jacket="22" aria-label="读封面词，作骚" style="--x:89%;--y:60%;--size:2.9cqw"><span>作骚</span></button><button class="peak far" data-jacket="23" aria-label="读封面词，归身" style="--x:44%;--y:49%;--size:2.45cqw"><span>归身</span></button><button class="peak lead" data-jacket="24" aria-label="读封面词，闷骚骚的" style="--x:55%;--y:68%;--size:7.35cqw"><span>闷骚骚的</span></button><button class="peak far" data-jacket="25" aria-label="读封面词，别把今天存成我" style="--x:23%;--y:74%;--size:2.75cqw"><span>别把今天存成我</span></button><button class="peak near" data-jacket="26" aria-label="读封面词，回鲜" style="--x:82%;--y:72%;--size:3.5cqw"><span>回鲜</span></button><button class="peak mid" data-jacket="27" aria-label="读封面词，勾熟漂亮" style="--x:38%;--y:81%;--size:3.25cqw"><span>勾熟漂亮</span></button><button class="peak far" data-jacket="28" aria-label="读封面词，又游了" style="--x:61%;--y:78%;--size:2.5cqw"><span>又游了</span></button><button class="peak mid" data-jacket="29" aria-label="读封面词，试收" style="--x:14%;--y:84%;--size:2.8cqw"><span>试收</span></button><button class="peak near" data-jacket="30" aria-label="读封面词，借懂" style="--x:72%;--y:84%;--size:3.1cqw"><span>借懂</span></button><button class="peak far" data-jacket="31" aria-label="读封面词，首听" style="--x:50%;--y:89%;--size:2.45cqw"><span>首听</span></button><button class="peak far" data-jacket="32" aria-label="读封面词，破境" style="--x:90%;--y:81%;--size:2.6cqw"><span>破境</span></button>
+    </div>
+   </section><!--/opening-->
+ <script>if(document.documentElement.dataset.folio==='ink')document.querySelector('.j-model').src='assets/folio/ink.webp'</script>
+ <p class="opening-page wrap" role="status">正在打开</p>
+ <noscript><p class="wrap">启用 JavaScript 可在本地查阅与操作。也可以直接阅读完整 PDF。</p></noscript>
 </main>
 <footer id="foot"></footer>
 <dialog id="window" aria-labelledby="popup-title"></dialog>

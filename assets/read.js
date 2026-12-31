@@ -23,6 +23,7 @@
  function text(s,strong=false){
   let out=h(s).replace(/(\p{Script=Han})(?=[A-Za-z])/gu,'$1 ').replace(/([A-Za-z])(?=\p{Script=Han})/gu,'$1 ')
    .replace(/(?<![a-zA-Z0-9])(?:[A-D]{2,}|[ABXY])(?![A-Za-z0-9])/g,'<span class="formula-name">$&</span>')
+   .replace(/(?<=[”’」』）》])(?=[“‘「『（《\p{Script=Han}])|(?<=\p{Script=Han})(?=[“‘])/gu,'<wbr>')
    .replace(/\n/g,'<br>');
   if(strong&&cn)out=out.replace(focus,s=>s==='现代标准域'?s:'<strong>'+s+'</strong>');
   return out
@@ -108,7 +109,9 @@
   const body=(a?'…':'')+s.slice(a,a+80)+(s.length-a>80?'…':'');
   return `<a class="result" href="${h(queryLink(node.id,q))}"><small>${h(node.u.label||node.u.name)} ${h(node.section||'')}${ex?'　例 '+h(ex[1]):''}<span>p. ${h(B.labels[node.page-1])}</span></small><p>${highlight(body,q)}</p></a>`
  }
+ let lastQuery='';
  function search(q='',init='all'){
+  const kept=!q&&!!lastQuery;q=q||lastQuery;
   const d=modal('全站检索',`<label class="searchline">${icon('search')}<input type="search" maxlength="120" placeholder="${cn?'查词、例号、章节或原句':'查字素、实验、章节或原句'}" aria-label="输入查找内容" value="${h(q)}"></label>
    <div class="tabs resulttabs"></div><div class="resultshere"></div>`,{cls:'searchpop',focus:'input'});
   const input=$('input',d),host=$('.resultshere',d);let type=init,max=15;
@@ -117,6 +120,7 @@
   nav.push(['两书互读','#cross'],['字数与读时','#measure']);
   const featured=cn?['预活','软看','酥游游的','现代标准域','准域','报时','例4.20']:['态','刻','四字','同一','未完先知','逻辑域','不迷'];
   function refresh(){
+   lastQuery=input.value.trim();
    let value=input.value.trim(),q=norm(value),num=q.replace(/^例/,'').replace(/[。．]/g,'.');
    if(!q){
     $('.resulttabs',d).innerHTML='';
@@ -145,7 +149,7 @@
   }
   input.oninput=()=>{max=15;type='all';refresh()};
   input.onkeydown=e=>{if(e.isComposing||e.keyCode===229)return;if(e.key==='Enter'||e.key==='ArrowDown'){e.preventDefault();let target=$('a.result,.fast a',host);if(e.key==='Enter')target?.click();else target?.focus()}};
-  refresh()
+  refresh();if(kept)input.select()
  }
  Object.assign(L,{plain,sign,inline,find,highlight,links,anchors,jumpPage,glyph,quickglyph,search,bodyText,queryLink});
 
@@ -193,7 +197,7 @@
   paint(`<div class="wrap subpage book-page">${readingTab('book')}<section class="book-layout"><aside class="toccover"><a href="pdf/book.pdf#page=1" target="_blank" rel="noopener"><img src="assets/cover.webp" width="324" height="455" alt="《${B.title}》封面"></a>
   <div class="tocdetails"><h1>${cn?'未来汉语':'基于字素的<br>意识生成理论'}</h1>${cn?'<p>2050 年中文推演　第二版</p>':''}<p>陈文戈 著</p>
   <p class="micro">${cn?'':'导章　'}20 章　${B.pages} 页　${(B.byteSize/1e6).toFixed(1)} MB</p>${getbook('btn fill')}
-  ${recent?`<a class="btn small" href="${h(recent.path)}">继续阅读 ${icon('right',15)}</a>`:''}</div></aside>
+  ${recent?`<a class="resume-book" href="${h(recent.path)}"><small>上次读到</small><span>${h(recent.title)}</span>${icon('right',15)}</a>`:''}</div></aside>
   <article class="toc"><div class="row"><h2>目录</h2><div class="actions"><button type="button" class="hintlink" data-search>${icon('search',15)}检索</button><button type="button" class="hintlink" id="fold">展开节次</button></div></div>
     <div class="tocgroup front"><div class="tocrow"><a href="#about"><span class="tocnumber"></span><b>版本信息</b><small>${h(B.labels[A.credits-1])}</small></a></div>${before}</div>
     ${B.parts.map(part=>`<section class="tocgroup"><div class="tocpart"><span>${pad(part.n)}</span><h3>${h(part.name)}</h3></div>
@@ -291,6 +295,7 @@
        <h1>${u.label?'<span>'+h(u.label)+'</span>　':''}${h(u.name)}</h1></header>
      <div class="chapterbody">${u.body.map((a,i)=>renderBlock(a,i,u)).join('')}</div>
     </article>
+    ${tools?`<a class="after-chapter" href="#${tools[0]}"><small>读过这一篇，可以接着看</small><b>${tools[1]}</b>${icon('right',17)}</a>`:''}
     <nav class="pager">${prev?`<a href="#read/${prev.id}"><small>${icon('left',16)} 上一篇</small><b>${h(prev.name)}</b></a>`:'<a href="#book">全书目录</a>'}
      ${next?`<a href="#read/${next.id}"><small>下一篇 ${icon('right',16)}</small><b>${h(next.name)}</b></a>`:`<a href="${sibling}"><small>两书互读 ${icon('diag',16)}</small><b>${cn?'意识生成器':'未来汉语'}</b></a>`}</nav>
    </div><div class="marginrail"><button class="ib" data-closebook title="回到章首" aria-label="回到章首">${icon('up')}</button></div></div>`);
@@ -301,9 +306,15 @@
    readcol.style.setProperty('--rsize',sz+'px');readcol.style.setProperty('--leading',sp);set('font',sz);set('leading',sp)
   };settings();
   const parts=$$('[data-pos]',body);
-  let active=orig,ticket=0,timer=0,previous='',lastHeader='';
+  let active=orig,ticket=0,timer=0,previous='',lastHeader='',settled=false,from=null,was=0;
+  // A passing look-up does not move the bookmark. Reading on, or staying a while, does.
+  const remember=()=>{let node=links.get(active);set('lastRead',{path:'#read/'+active,title:pageName(node)})};
+  const stay=setTimeout(()=>{settled=true;remember()},8000);
   function here(){
    ticket=0;
+   const y=scrollY,step=y-was;
+   if(from!==null&&Math.abs(step)>6){root.classList.toggle('tuck',step>0&&y>260&&Math.abs(step)<900&&innerWidth<=760);$('.marginrail').classList.toggle('show',y>700&&(step<0||innerWidth>1020));was=y}
+   if(!settled&&from!==null&&Math.abs(y-from)>360)settled=true;
    const limit=$('.readtools').getBoundingClientRect().bottom+80;
    let lo=0,hi=parts.length-1,idx=-1;
    while(lo<=hi){let w=(lo+hi)>>1;if(parts[w].getBoundingClientRect().top<=limit){idx=w;lo=w+1}else hi=w-1}
@@ -319,11 +330,11 @@
    }
    $('#paperloc').innerHTML=pdf(node.page,'书页 '+B.labels[node.page-1]);
    $('#markloc').innerHTML=markBtn('#read/'+id,pageName(node),node.text,'阅读');
-   clearTimeout(timer);timer=setTimeout(()=>set('lastRead',{path:'#read/'+id,title:pageName(node)}),220)
+   clearTimeout(timer);timer=setTimeout(()=>{if(settled)remember()},220)
   }
   const report=()=>{if(ticket)return;ticket=requestAnimationFrame(here)};
   on(window,'scroll',report,{passive:true});on(window,'resize',report);
-  teardown(()=>{cancelAnimationFrame(ticket);clearTimeout(timer);$('#readbar').style.transform='scaleX(0)'});
+  teardown(()=>{cancelAnimationFrame(ticket);clearTimeout(timer);clearTimeout(stay);root.classList.remove('tuck');$('#readbar').style.transform='scaleX(0)'});
   $('#share').onclick=()=>linkHere('#read/'+active);
   $('[data-closebook]').onclick=()=>window.scrollTo({top:0,behavior:'instant'});
   $('.dirbtn').onclick=()=>modal('章节与工具',`<div class="readjump"><a class="to-toc" href="#book">${icon('left',15)} 全书目录</a>${sectionList()}<div class="actions">${toolLink} <a class="hintlink" href="${h(url('refs',{ch:u.id}))}">分章文献</a> ${getbook('hintlink','下载 PDF','word')}</div></div>`);
@@ -348,8 +359,9 @@
     for(let w of list){let fragment=document.createElement('template');fragment.innerHTML=highlight(w.data,q);w.replaceWith(fragment.content)}
    }
    const scroll=()=>{let off=$('.readtools').offsetHeight+$('#top').offsetHeight+21;window.scrollTo({top:target.getBoundingClientRect().top+scrollY-off,behavior:'instant'});here()};
-   scroll();let now=scrollY;onceReady(()=>{if(Math.abs(scrollY-now)<120)scroll()})
-  }else here()
+   if(L.returning())here();else{scroll();let now=scrollY;onceReady(()=>{if(Math.abs(scrollY-now)<120)scroll();from=was=scrollY})}
+  }else here();
+  onceReady(()=>{if(from===null)from=was=scrollY})
  }
 
  // A reference links to each argument that uses it. One item may serve more than one section.

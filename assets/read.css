@@ -401,3 +401,29 @@ table{border-collapse:collapse;border-spacing:0;text-align:left;width:100%}
 .said math{font-size:1.1em;width:fit-content;margin:0}
 .said>span{font-size:.93em;color:var(--muted);white-space:nowrap}
 .said p{grid-column:1/-1;margin:0;text-indent:0;font-size:.92em;color:var(--mid)}
+.chapterbody>.s-title a small{flex:none;white-space:nowrap}
+.resume-book{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 8px;margin-top:14px;padding:10px 12px;max-width:220px;background:var(--wash);border-radius:var(--card);color:var(--accent);font:500 14px/1.6 var(--sans)}
+.resume-book small{grid-column:1/-1;font-size:12px;color:var(--muted)}
+.resume-book span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.after-chapter{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:3.4em;padding:16px 20px;background:var(--wash);border-radius:var(--card);color:var(--accent)}
+.after-chapter small{font:400 14px/1.7 var(--sans);color:var(--mid)}
+.after-chapter b{font:600 17px/1.6 var(--song);margin-left:auto}
+.after-chapter+.pager{margin-top:2.4em}
+.marginrail{opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.marginrail.show{opacity:1;visibility:visible}
+@media(max-width:760px){
+ .resume-book{max-width:none}
+ .readtools{transition:top .22s var(--ease)}
+ /* Reading on hides the masthead and leaves its progress line. Scrolling back brings it out again. */
+ .tuck #top{transform:translateY(calc(2px - 100%))}
+ .tuck .readtools{top:1px}
+ .tocdetails p.micro,.readtools .hintlink,.chapter header>p,.resulttabs .tab{font-size:13px}
+ .idx-row .tag,.tpreview>span{font-size:12px}
+ .after-chapter{padding:13px 15px}
+}
+@media(pointer:coarse){
+ .idx-page{min-height:40px;min-width:34px}
+ .chapterrail nav a,.readjump a[data-section]{padding-block:11px}
+ .chapterbody .exno,.book-nav .tab{padding-block:8px}
+ .chapterbody .hasnum .exno{padding-block:3px}
+}

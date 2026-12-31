@@ -291,3 +291,10 @@ a[data-soon],a[data-soon]:hover{opacity:.42;color:inherit;cursor:not-allowed;tex
 .work-talk span{padding:7px 24px;background:#f3fff3;color:#06392b;border-radius:14px 14px 0 14px}
 .work-talk b{align-self:flex-start;font:400 clamp(26px,2.6vw,40px)/1.5 var(--mono);padding:7px 26px;border:1px solid #82ff9e80;color:#82ff9e;border-radius:14px 14px 14px 0}
 @media(max-width:710px){.work-hall{grid-template-columns:minmax(0,1fr);gap:34px}.work-talk{gap:10px}}
+/* A returning reader finds the last place in the line that otherwise opens the contents. */
+.book-jump .go-on{min-width:0;color:var(--accent)}
+.book-jump .go-on span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(21em,52vw)}
+.book-jump .go-on b{font-weight:500}
+.book-jump>button{flex:none}
+@media(max-width:476px){.triptych small,.oldquote small,.homebook .micro,#style-choice{font-size:13px}}
+@media(pointer:coarse){.epoch-menu button,.years button{min-height:40px}.book-jump>*{min-height:42px}}

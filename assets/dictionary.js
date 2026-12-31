@@ -126,7 +126,8 @@
     $('#resetentry').onclick=()=>$('#wordreset').click();$$('[data-try]').forEach(el=>el.onclick=()=>$('[data-set="'+el.dataset.try+'"]').click());selected=''
    }else{
     selected=x.key;
-    box.innerHTML=wordCard(x);setTitle(x.w+' · 小词典');
+    box.innerHTML=wordCard(x)+`<button type="button" class="to-list hintlink">${icon('up',15)} 回到词目列表</button>`;setTitle(x.w+' · 小词典');
+    $('.to-list',box).onclick=()=>$('.word-side').scrollIntoView({block:'start'});
     $('#copyentry').onclick=()=>linkHere('#lex/'+selected)
    }
    const attrs={kind:kind===0?'':keys[kind],q,domain:category,stage:kind===0?stage:'',letter:kind===0?alpha:''};
@@ -169,7 +170,7 @@
   $('#lucky').onclick=()=>{if(!list.length)$('#wordreset').click();let j=list.findIndex(x=>x.key===selected);let i=(j+1+Math.floor(Math.random()*Math.max(1,list.length-1)))%list.length;selected=list[i].key;page=Math.floor(i/amount);display();if(m.matches)box.scrollIntoView({block:'start'})};
   $('#wordinfo').onclick=info;
   update(!initial&&!p.get('kind')&&!!q);
-  if(m.matches&&initial)onceReady(()=>box.scrollIntoView({block:'start'}))
+  if(m.matches&&initial&&!L.returning())onceReady(()=>box.scrollIntoView({block:'start'}))
  }
  const marked=/(^|　)(?:\^|\*{1,2})(?=\S)/gu;
  // An empty result still leads somewhere. Look in the dictionary, then in the whole text.
