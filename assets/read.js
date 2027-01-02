@@ -115,7 +115,7 @@
   const d=modal('全站检索',`<label class="searchline">${icon('search')}<input type="search" maxlength="120" placeholder="${cn?'查词、例号、章节或原句':'查字素、实验、章节或原句'}" aria-label="输入查找内容" value="${h(q)}"></label>
    <div class="tabs resulttabs"></div><div class="resultshere"></div>`,{cls:'searchpop',focus:'input'});
   const input=$('input',d),host=$('.resultshere',d);let type=init,max=15;
-  const nav=cn?[['语脉图','#atlas'],['词义对照','#compare'],['协作文言','#machine'],['试写一首骚诗','#compose?form=poem'],['文体试写','#read/apB'],['新感觉诗','#read/apC'],['例句库','#examples']]:
+  const nav=cn?[['语脉图','#atlas'],['词义对照','#compare'],['协作文言','#machine'],['试写一首骚诗','#compose?form=poem'],['语体试写','#read/apB'],['新感觉诗','#read/apC'],['例句库','#examples']]:
    [['四字位与四字素','#four'],['一秒时钟','#clock'],['读出与写入','#study/readout'],['终止','#study/languages'],['投影','#study/projection'],['配对','#study/matching'],['生命动力弧','#arc'],['研究室','#study']];
   nav.push(['两书互读','#cross'],['字数与读时','#measure']);
   const featured=cn?['预活','软看','酥游游的','现代标准域','准域','报时','例4.20']:['态','刻','四字','同一','未完先知','逻辑域','不迷'];
@@ -192,10 +192,10 @@
  }
  function book(){
   let recent=get('lastRead');
-  const section=(n)=>U.filter(u=>n?u.part===n:!u.part&&u.page>B.parts[5].page&&u.id!=='postscript').map(tocLink).join('');
-  let before=cn?`<div class="tocrow"><a href="#atlas"><span class="tocnumber">代前言</span><b>2050 年中文语脉图</b><small>iii</small></a></div>`:U.filter(u=>u.page<B.parts[0].page).map(tocLink).join('');
+  const section=(n)=>U.filter(u=>n?u.part===n:!u.part&&(cn?u.id!=='ch00':u.page>B.parts[5].page)&&u.id!=='postscript').map(tocLink).join('');
+  let before=cn?`<div class="tocrow"><a href="#atlas"><span class="tocnumber">代前言</span><b>2050 年中文语脉图</b><small>iii</small></a></div>`+U.filter(u=>u.id==='ch00').map(tocLink).join('')+`<div class="tocrow"><a href="#layers"><span class="tocnumber"></span><b>语层图　今天，2050 年</b><small>xxiv</small></a></div>`:U.filter(u=>u.page<B.parts[0].page).map(tocLink).join('');
   paint(`<div class="wrap subpage book-page">${readingTab('book')}<section class="book-layout"><aside class="toccover"><a href="pdf/book.pdf#page=1" target="_blank" rel="noopener"><img src="assets/cover.webp" width="324" height="455" alt="《${B.title}》封面"></a>
-  <div class="tocdetails"><h1>${cn?'未来汉语':'基于字素的<br>意识生成理论'}</h1>${cn?'<p>2050 年中文推演　第二版</p>':''}<p>陈文戈 著</p>
+  <div class="tocdetails"><h1>${cn?'未来汉语':'基于字素的<br>意识生成理论'}</h1>${cn?'<p>2050 年中文推演　第三版</p>':''}<p>陈文戈 著</p>
   <p class="micro">${cn?'':'导章　'}20 章　${B.pages} 页　${(B.byteSize/1e6).toFixed(1)} MB</p>${getbook('btn fill')}
   ${recent?`<a class="resume-book" href="${h(recent.path)}"><small>上次读到</small><span>${h(recent.title)}</span>${icon('right',15)}</a>`:''}</div></aside>
   <article class="toc"><div class="row"><h2>目录</h2><div class="actions"><button type="button" class="hintlink" data-search>${icon('search',15)}检索</button><button type="button" class="hintlink" id="fold">展开节次</button></div></div>
@@ -268,6 +268,11 @@
   if(kind==='fig'||kind==='tab')return `<figure class="rendered display-${kind}"${before}><figcaption><span>${inline(caption(id))}</span>${ib('move','放大'+(kind==='fig'?'图':'表'),'data-plate="'+id+'"',17)}</figcaption>
    ${kind==='tab'?table(a):`<button class="clickart" data-plate="${id}" aria-label="放大此图">${imageHTML(id)}</button><p class="fignote">${inline(B.fig[id][2])}</p>${inkLink(id)}`}</figure>`;
   if(kind==='dict')return `<div class="in-dict"${before}><h3>2050 年中文小词典</h3><p>音序词目与能产格式可在本站按字、读音或用域查阅。</p><div class="actions"><a class="btn" href="#lex">${words.length} 个词目 ${icon('right',15)}</a><a class="btn" href="#lex?kind=patterns">${FutureLexiconData.patterns.length} 个格式 ${icon('right',15)}</a>${pdf(A.wE001,'从 PDF 词目起页读')}</div></div>`;
+  if(kind==='danmu'&&no){const y=no.split(' // ');return `<div class="danmu2"${before}><b>弹幕</b><div>${x.split(' // ').map((v,i)=>`<p>${inline(v)}${i<y.length-1?'<i>//</i>':''}<small>${inline(y[i])}</small></p>`).join('')}</div></div>`}
+  if(kind==='gaotie')return `<p class="gaotie"${before}>${inline(x)}</p>`;
+  if(kind==='danmu')return `<p class="danmu"${before}><b>弹幕</b>${x.split(' // ').map(v=>`<span>${inline(v)}</span>`).join('<i>//</i>')}</p>`;
+  if(kind==='kuai')return `<div class="kuai${u.id==='ch00'?' first':''}"${before}>${id?`<a class="exno" href="#read/${ref}">${no?'例 '+h(no):''}</a>`:''}<p>${inline(x)}</p></div>`;
+  if(kind==='verdict')return `<p class="verdict"${before}>${inline(x)}</p>`;
   throw Error('Unknown block '+kind)
  }
  function pageName(x){return (x.u.label?x.u.label+'　':'')+(x.section||x.u.name)}
@@ -277,7 +282,7 @@
    paint('<div class="wrap empty">未找到节次。 <a href="#book" class="textlink">查阅目录</a></div>');return}
   const {u,ui}=item;
   let prev=U[ui-1],next=U[ui+1],sz=clamp(get('font',19),16,26),sp=clamp(get('leading',1.97),1.7,2.4);
-  let part=B.parts.find(k=>k.n===u.part),tools=(cn?{ch01:['atlas','语脉图'],ch04:['machine','协作文言'],ch06:['compare/shu','接域与搭配'],ch07:['compare/living','词义对照'],ch08:['compare/borrow','借与拿'],ch09:['compare/view','动作的修饰'],ch10:['compose','试写'],ch11:['atlas','语脉图'],ch12:['atlas','语脉图'],ch13:['compare/living','经验时间'],ch14:['compare/reasons','因与推'],ch15:['compare/cut','虚剪与实剪'],ch16:['compose?form=meta','试写二阶'],ch17:['read/apC','读全诗'],ch19:['measure','字数与读时'],apA:['machine','协作文言'],apB:['compose','试写']}:{frontpreface:['nights/bed','布普雷两夜'],ch00:['nights/cube','立方体实验'],ch01:['arc','双弧'],ch02:['four?domain=dream','梦域试配'],ch04:['clock','观察终止'],ch07:['units','字表'],ch08:['study/readout','读写试验'],ch10:['clock','时钟'],ch11:['study/languages','三语终止'],ch13:['measure','字数与读时'],ch14:['cross/step','诗与舞'],ch15:['four','汉语对接'],ch16:['study/languages','三语终止'],ch18:['study/projection','记录与投影'],apF:['study/matching','转折配对'],apB:['units','字表']})[u.id];
+  let part=B.parts.find(k=>k.n===u.part),tools=(cn?{ch00:['futures','失物招领处'],apE:['play/overflow','溢出'],apG:['play/cut','断句'],ch01:['atlas','语脉图'],ch04:['machine','协作文言'],ch06:['play/shell','破壳'],ch07:['compare/living','词义对照'],ch08:['compare/borrow','借与拿'],ch09:['compare/view','动作的修饰'],ch10:['compose','试写'],ch11:['atlas','语脉图'],ch12:['play/burst','内爆和外放'],ch13:['compare/living','经验时间'],ch14:['compare/reasons','因与推'],ch15:['compare/cut','虚剪与实剪'],ch16:['online','2050年的网上'],ch17:['read/apC','读全诗'],ch19:['measure','字数与读时'],apA:['machine','协作文言'],apB:['compose','试写']}:{frontpreface:['nights/bed','布普雷两夜'],ch00:['nights/cube','立方体实验'],ch01:['arc','双弧'],ch02:['four?domain=dream','梦域试配'],ch04:['clock','观察终止'],ch07:['units','字表'],ch08:['study/readout','读写试验'],ch10:['clock','时钟'],ch11:['study/languages','三语终止'],ch13:['measure','字数与读时'],ch14:['cross/step','诗与舞'],ch15:['four','汉语对接'],ch16:['study/languages','三语终止'],ch18:['study/projection','记录与投影'],apF:['study/matching','转折配对'],apB:['units','字表']})[u.id];
   setTitle(safeLabel(u));
   const sectionList=()=>`<a href="#read/${u.id}" data-section="${u.id}" class="curr-chapter">${h(u.name)}</a>${u.sections.map(({id,num,title})=>`<a href="#read/${id}" data-section="${id}"><span>${h(num)}</span> ${h(title)}</a>`).join('')}`;
   const toolLink=tools?`<a href="#${tools[0]}" class="textlink">${tools[1]} ${icon('right',15)}</a>`:'';

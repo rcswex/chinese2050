@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+ <title>未来汉语</title>
+ <rect x="1" y="1" width="38" height="38" rx="8" fill="#006a43"/>
+ <path d="M6 20H34M20 6V34" fill="none" stroke="#98edc9" stroke-dasharray="1 2" opacity=".75"/>
+ <path d="M19.3 5.6 23.2 6.3 22 8V34Q20 35 19.3 34ZM10 11.8H26L28.3 9.3 31.5 12.2V13.2H10.6ZM6.4 18H29L31.1 15.4 34.4 18.7V19.5H7ZM18.1 19.1Q13.5 28 5.9 32L5.5 31.2Q13 25.5 15 19.2Z" fill="#fff"/>
+ <path d="M22 19Q26.5 25 35 28.1L31.9 31.4Q25 26.9 21.3 19Z" fill="#9fffb9"/>
+ <path fill="#fe695e" d="M31.1 5.9h3v3h-3z"/>
+</svg>

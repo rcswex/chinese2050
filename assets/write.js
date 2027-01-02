@@ -102,7 +102,7 @@
   let recent=[];
   paint(`<section class="wrap subpage composing">
    ${heading('语言实验','试写 <span class="write-year">2050</span> 年中文','',`<div class="actions tight"><button class="hintlink" id="recipe">${icon('info',16)} 试写说明</button><a href="#examples" class="btn small">书中例句 ${icon('right',16)}</a></div>`)}
-   <nav class="form-menu" aria-label="试写文体">${forms.map(x=>`<button type="button" data-form="${x}" title="${h(explain('form',x))}">${h(labelForm(x))}</button>`).join('')}</nav>
+   <nav class="form-menu" aria-label="试写语体">${forms.map(x=>`<button type="button" data-form="${x}" title="${h(explain('form',x))}">${h(labelForm(x))}</button>`).join('')}</nav>
    <div class="write-mode row"><span id="formnote"></span><button id="edit-mobile" class="btn small">${icon('tune',16)} 调节</button></div>
    <div class="compose-grid">
     <div class="proof-col">
@@ -113,8 +113,8 @@
          <div aria-hidden="true">${values.map((t,i)=>`<i style="--degree:${i*25}%"></i>`).join('')}</div>
          <input type="range" id="w-${key}" min="0" max="4" step="1" aria-describedby="hint-${key}" aria-controls="lines">
         </div><output for="w-${key}"></output><span hidden id="hint-${key}">${help}</span></div>`).join('')}
-        <button class="natural" title="随场面和文体重配两档" aria-label="配回推荐浓淡" id="blend-auto">${icon('reset',14)}<span>随文体</span></button></div>
-      <div id="blend-state" hidden>本稿按指定条件从全库取材。<button id="map-mode" class="textlink">换到语脉图试写</button>　可退回上一稿。</div>
+        <button class="natural" title="随场面和语体重配两档" aria-label="配回推荐浓淡" id="blend-auto">${icon('reset',14)}<span>随语体</span></button></div>
+      <div id="blend-state" hidden>本稿按指定条件从全部场面取材。<button id="map-mode" class="textlink">换到语脉图试写</button>　可退回上一稿。</div>
      </section>
      <div class="row order-strip" hidden><label for="order">阶次 <output id="count-order"></output></label><input id="order" type="range" min="1" max="12" step="1"><div class="actions tight">${ib('minus','减一阶','id="dec-level"')}${ib('plus','加一阶','id="inc-level"')}</div></div>
      <div id="proof"></div>
@@ -134,9 +134,9 @@
 
      <div id="constraints"></div>
      <div class="pick-foot"><button class="btn" id="choose">${icon('plus',17)} 选词与用字表</button><button class="btn" id="bridge-btn">${icon('tiles',16)} 接四字</button></div>
-     <details id="advanced"><summary>全库取材与复演</summary>
-     <div class="row measure"><label for="howmany" title="提高域内特色用语被选中的权重">全库词频</label><input type="range" min="0" max="100" id="howmany"><output id="w-density"></output></div>
-       <p>指定原库场面或特殊用词时，这一档调节域内用语的入选机会。调节不改变语脉图里的拟例。</p>
+     <details id="advanced"><summary>更多场面与复演</summary>
+     <div class="row measure"><label for="howmany" title="提高域内特色用语被选中的权重">用语密度</label><input type="range" min="0" max="100" id="howmany"><output id="w-density"></output></div>
+       <p>指定场面或特殊用词时，这一档调节域内用语的入选机会。调节不改变语脉图里的拟例。</p>
        <div class="row"><label>种子<input type="text" id="wseed" maxlength="240"></label>${ib('dice','换种子','id="roll"')}<label>变体号<input type="number" id="wid" min="0" max="2147483647"></label></div>
        <button class="btn small" id="reproduce">按编号复演</button>
        <p>保留种子、变体号和全部条件，便能复演这一稿。收藏会一并记下。</p></details>
@@ -201,7 +201,7 @@
     }
     const reset=$('#blend-auto');
     reset.classList.toggle('auto',(poem||o.sao<0)&&o.machine<0);
-    reset.title=poem?'恢复机器话的推荐档，骚话保持尽兴':'随场面和文体重配两档';
+    reset.title=poem?'恢复机器话的推荐档，骚话保持尽兴':'随场面和语体重配两档';
     reset.setAttribute('aria-label',reset.title)
   }
   function endHover(){clearTimeout(hovering);hovering=null}
@@ -286,7 +286,7 @@
    for(let k of items){
     let valid=new Set((available[k+'s']||[]).map(x=>x.id)),el=$('#w-'+k),arr=C[k+'s'].filter(z=>valid.has(z.id)||z.id===o[k]||z.id==='auto');
     if(k==='scene'){
-     const opt=arr.filter(x=>x.id!=='auto'),groups=[['atlas','语脉图 · 可换文体'],[false,'全库 · 可换文体'],[true,'独立例句']];
+     const opt=arr.filter(x=>x.id!=='auto'),groups=[['atlas','语脉图 · 可换语体'],[false,'其他场面 · 可换语体'],[true,'独立例句']];
      el.innerHTML=options(arr.slice(0,1),o.scene)+groups.map(([b,a])=>{
       let sub=opt.filter(x=>b==='atlas'?x.atlas:!x.atlas&&x.standalone===b);
       return sub.length?' <optgroup label="'+a+'">'+options(sub,o.scene)+'</optgroup>':''
@@ -389,10 +389,10 @@
    let drafts=forms.filter(k=>k!==y.resolved.form&&k!=='auto').map(k=>F.generate({...opt,form:k})).filter(z=>z.ok&&z.resolved.scene===opt.scene);
    let alternatives=false;
    if(!drafts.length){alternatives=true;drafts=F.variants(opt,4).filter(z=>z.ok&&z.text!==y.text)}
-   if(!drafts.length){message('这个场面只有一种相容的写法。可选「可换文体」下的场面或先解开用词限制。');return}
+   if(!drafts.length){message('这个场面只有一种相容的写法。可选「可换语体」下的场面或先解开用词限制。');return}
    let pool=[y,...drafts],other=1;
    modal('同一场面 · '+label('scene',opt.scene),`<div id="compare-set" class="tabs">${drafts.map((z,i)=>`<button data-group-index="${i+1}" class="tab">${alternatives?'变体 '+(i+1):labelForm(z.resolved.form)}</button>`).join('')}</div><div class="pair-text"><article></article><article></article></div>
-   <div class="row"><div class="smalltext">${alternatives?'这一场面可比较不同写法。':'保留同一场面与用词限制，按文体重选语域。'}</div><button class="btn fill" id="accept-other">采用对读稿 ${icon('right',15)}</button></div>`,{cls:'wide-compare'});
+   <div class="row"><div class="smalltext">${alternatives?'这一场面可比较不同写法。':'保留同一场面与用词限制，按语体重选语域。'}</div><button class="btn fill" id="accept-other">采用对读稿 ${icon('right',15)}</button></div>`,{cls:'wide-compare'});
    function refit(){
     $$('[data-group-index]',popup).forEach(el=>el.setAttribute('aria-pressed',+el.dataset.groupIndex===other));
     $$('.pair-text article',popup).forEach((el,i)=>{let z=i?pool[other]:pool[0];el.innerHTML=`<small>${i?'对读':'原稿'}　·　${labelForm(z.resolved.form)}</small><p>${h(plain(z))}</p>`})
@@ -469,9 +469,9 @@
    result()
   }
   function manual(){
-   modal('试写说明',`<div class="manual write-help"><p>这里试写的是书中推演的 2050 年中文。每次从同一场面成立的语句里抽取、变换、衔接。点任一行，可读这一行的用字说明。</p><h3>从语脉图试写</h3><p>选定文体，指针在域名上稍停，或轻触域名，眼前就换一稿。用方向键也可逐域对照。再次点同一域可以换景。固定了场面或用词时，只点击才会换域。</p><p>“骚话浓淡”只改男域、女域的感觉说法。“机器话疏密”另调发给文字 AI 的指令。成熟骚诗的骚话固定在“尽兴”档，机器话仍可调。换回其他文体，骚话滑杆重新开放。各档依语境拟定，不表示字数百分比。“随文体”恢复可调项的推荐值。侧栏列出有关的语脉图原句，点击可回看它在词云中的位置。</p>
+   modal('试写说明',`<div class="manual write-help"><p>这里试写的是书中推演的 2050 年中文。每次从同一场面成立的语句里抽取、变换、衔接。点任一行，可读这一行的用字说明。</p><h3>从语脉图试写</h3><p>选定语体，指针在域名上稍停，或轻触域名，眼前就换一稿。用方向键也可逐域对照。再次点同一域可以换景。固定了场面或用词时，只点击才会换域。</p><p>“骚话浓淡”只改男域、女域的感觉说法。“机器话疏密”另调发给文字 AI 的指令。成熟骚诗的骚话固定在“尽兴”档，机器话仍可调。换回其他语体，骚话滑杆重新开放。各档依语境拟定，不表示字数百分比。“随语体”恢复可调项的推荐值。侧栏列出有关的语脉图原句，点击可回看它在词云中的位置。</p>
     <h3>从一阶到多阶</h3><p>新古文用极少的字压进动作、感觉与判断。二阶取一阶的原话作对象。再上去一阶，便改评刚才那句评论。点一行，上一阶中实际被评的字就会亮起来。这里演到十二阶。新文言另循文言的句法。</p>
-    <h3>同景换体</h3><p>语脉图的 ${C.stats.atlas} 个场面之外，全库另有 ${C.stats.scenes} 个场面能保留人物、物件和主要事件来换文体。另有 ${C.stats.sentences} 组独立例句。换稿时可以固定场面，或把字词留在保留栏。先选取材、观察角度、语域，再选场面，可以缩小范围。</p>
+    <h3>同景换体</h3><p>语脉图的 ${C.stats.atlas} 个场面之外，另有 ${C.stats.scenes} 个场面能保留人物、物件和主要事件来换语体。另有 ${C.stats.sentences} 组独立例句。换稿时可以固定场面，或把字词留在保留栏。先选取材、观察角度、语域，再选场面，可以缩小范围。</p>
     <h3>字和词</h3><p>“接四字”接收字素站的四格。原话中有适当的用法时，四格可以落进句子。其余保留作题签、短记，写出字面并不等于已经成词。必用项须在实际语句中成立。</p>
     <p>生成器仅在本机运行。试写与书中原例分开，正文可在<a href="#examples" class="textlink">例句库</a>核对。选词、种子和四格会写入复演链接。不要放入私人内容。</p></div>`)
   }

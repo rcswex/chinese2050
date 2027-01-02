@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="referrer" content="no-referrer">
 <meta name="author" content="陈文戈">
-<meta name="description" content="陈文戈著《未来汉语：2050年中文推演》全文与 PDF。细读封面，展开「凝实」七图和语脉图，查阅词典，在同一场景中试写口语、骚诗与多阶新古文。">
+<meta name="description" content="陈文戈著《未来汉语：2050年中文推演》全文与 PDF。细读封面，展开「凝实」七图和语脉图，查阅词典，试写口语、骚诗与新古文，到2050年的失物招领处和网上看一看。">
 <title>未来汉语：2050年中文推演 · 陈文戈</title>
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem('fc2050.view')==='"ink"'){document.documentElement.dataset.folio='ink';document.querySelector('meta[name="theme-color"]').content='#030504'}}catch{}</script>
@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="assets/contrast.css">
 <link rel="stylesheet" href="assets/joint.css">
 <link rel="stylesheet" href="assets/solid.css">
+<link rel="stylesheet" href="assets/play.css">
 <script defer src="assets/book.js"></script>
 <script defer src="assets/study.js"></script>
 <script defer src="assets/words.js"></script>
@@ -38,6 +39,9 @@
 <script defer src="assets/contrast.js"></script>
 <script defer src="assets/pairings.js"></script>
 <script defer src="assets/joint.js"></script>
+<script defer src="assets/live.js"></script>
+<script defer src="assets/play.js"></script>
+<script defer src="assets/futures.js"></script>
 <script defer src="assets/start.js"></script>
 </head>
 <body>
@@ -50,11 +54,11 @@
 <main id="main" tabindex="-1">
  <!--opening--><section class="splash wrap">
     <div class="hero-content">
-      <div class="byline">陈文戈 著<i></i>第二版</div>
+      <div class="byline">陈文戈 著<i></i>第三版</div>
       <h1>未来汉语</h1>
       <h2>2050 年中文推演</h2>
       <p>语言是活的，然而我们可以预演语言。</p>
-      <div class="actions"><a class="btn fill large" href="#compose">试写一句 <svg class="ico i-right" aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"></path></svg></a><span class="getbook"><a href="pdf/book.pdf" class="btn large" download="《未来汉语：2050年中文推演》陈文戈.pdf"><svg class="ico i-download" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 14v6h16v-6"></path></svg>免费下载 PDF</a><span class="epubline">也可以用 <a href="epub/book.epub" download="《未来汉语：2050年中文推演》陈文戈.epub" aria-label="下载 epub">epub</a>，8.1 MB</span></span></div>
+      <div class="actions"><a class="btn fill large" href="#compose">试写一句 <svg class="ico i-right" aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"></path></svg></a><span class="getbook"><a href="pdf/book.pdf" class="btn large" download="《未来汉语：2050年中文推演》陈文戈.pdf"><svg class="ico i-download" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 14v6h16v-6"></path></svg>免费下载 PDF</a><span class="epubline">也可以用 <a href="epub/book.epub" download="《未来汉语：2050年中文推演》陈文戈.epub" aria-label="下载 epub">epub</a>，9.0 MB</span></span></div>
       <div class="book-jump"><a href="#book"><svg class="ico i-book" aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q9 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2Zm0 0v15"></path></svg> <span>在线阅读</span></a><i></i><button id="j-index">封面 33 词 <svg class="ico i-diag" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></button></div>
     </div>
     <div class="splashart" role="group" aria-label="封面词云，点选一个词读用法">

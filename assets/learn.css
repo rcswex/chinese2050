@@ -1,5 +1,5 @@
 
-/* 导读、文体对读与协作文言 */
+/* 导读、语体对读与协作文言 */
 .study-triptych,.assign{display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch}
 .study-triptych>a{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(23px,2.5vw,45px);border:1px solid var(--line)}
 .study-triptych h2{font-size:clamp(21px,1.66vw,29px);display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}

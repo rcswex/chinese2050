@@ -12,9 +12,14 @@
 @font-face{font-family:CMU;src:url(../fonts/cmu.woff2) format("woff2");font-display:swap}
 @font-face{font-family:CMU;src:url(../fonts/cmub.woff2) format("woff2");font-display:swap;font-weight:bold}
 @font-face{font-family:NewCMMath;src:url(../fonts/NewCMMath-Regular.otf) format("opentype");font-display:swap}
+@font-face{font-family:Sign;src:url(../fonts/sign-gua.woff2) format("woff2");font-display:swap;unicode-range:U+2630-2637,U+4DC0-4DFF}
+@font-face{font-family:Sign;src:url(../fonts/sign-ma.woff2) format("woff2");font-display:swap;unicode-range:U+3025}
+@font-face{font-family:Sign;src:url(../fonts/sign-uni.woff2) format("woff2");font-display:swap;unicode-range:U+1681,U+1682,U+1683,U+205C,U+2230,U+232C,U+25CD,U+25D4,U+25EC,U+260A,U+26B8,U+27E0,U+27F2,U+2836,U+2877,U+2895,U+2941,U+2A0C,U+A66E}
+@font-face{font-family:Sign;src:url(../fonts/sign-kr.woff2) format("woff2");font-display:swap;unicode-range:U+AD1C,U+B2E4,U+BC14,U+C544,U+C694,U+CC2E}
+@font-face{font-family:Sign;src:url(../fonts/sign-dot.woff2) format("woff2");font-display:swap;unicode-range:U+25FC}
 :root{
- --song:Song,"Source Han Serif CN","Songti SC","STSong",SimSun,serif;
- --sans:Hei,"Source Han Sans CN","PingFang SC","Microsoft YaHei",sans-serif;
+ --song:Sign,Song,"Source Han Serif CN","Songti SC","STSong",SimSun,serif;
+ --sans:Sign,Hei,"Source Han Sans CN","PingFang SC","Microsoft YaHei",sans-serif;
  --mono:Code,Consolas,var(--sans);
  --latin:Roman,Georgia,var(--song);
  --body:var(--sans);--display:var(--song);

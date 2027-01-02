@@ -42,7 +42,7 @@
  // The opening screen is part of index.html, so it shows before the data arrives. Keep that copy for later visits.
  const opening=$('.splash',main).outerHTML;
  function home(){
-  const more=`<section class="work-band"><div class="wrap work-hall">
+  const more=`${L.futuresBand()}<section class="work-band"><div class="wrap work-hall">
     <div class="work-words">
      <div class="over">与 AI 一起做事</div>
      <a href="#machine" class="hall-title"><h2>协作文言</h2> ${icon('diag',30)}</a>
@@ -64,7 +64,7 @@
     ${[
      ['atlas','语脉图','从一个字看见一个域。','词云 · 字素圆盘',L.medallion('atlas')],
      ['lex','中文小词典','从“舒嫩”查到“舒骚”。',FutureLexiconData.entries.length+' 词目 · '+FutureLexiconData.patterns.length+' 种构式',L.medallion('lex')],
-     ['compose','例句与例文试写','同一段话能压到几阶？','8 种文体 · 9 种域选择',L.medallion('compose')]
+     ['compose','例句与例文试写','同一段话能压到几阶？','8 种语体 · 9 种域选择',L.medallion('compose')]
     ].map(([path,title,line,count,pic])=>`<a href="#${path}"><div class="exlibris">${pic}</div><small>${count}</small><h2>${title} ${icon('diag',19)}</h2><p>${line}</p></a>`).join('')}
    </section>
    <section class="time-band"><div class="wrap epochs">
@@ -72,9 +72,9 @@
     <div class="epoch-grid"><div class="oldquote"></div><div class="when"><div class="years" aria-label="选择阅读年代"></div><div class="epoch-explain" aria-live="polite"></div></div></div>
    </div></section>
    <section class="wrap homebook"><a class="home-cover" href="#book"><img width="354" height="497" src="assets/cover.webp" alt="《未来汉语》封面" loading="eager"></a>
-    <div><div class="over">陈文戈 著　·　第二版</div><h2>《未来汉语》</h2>
+    <div><div class="over">陈文戈 著　·　第三版</div><h2>《未来汉语》</h2>
      <p>“酥游游的”里，第二个“游”多说了什么？把这样一个字换掉，把同一句话交给另一代人，听者还能不能照原意听懂？</p>
-     <p>全书六部，另附英文与日语推演、词典、文体试写和两首新感觉诗。</p>
+     <p>全书六部，另附英文与日语推演、词典、语体试写和两首新感觉诗。</p>
      <div class="actions"><a class="btn fill" href="#book">全书目录 ${icon('right',17)}</a>${download()}<span class="micro">${B.pages} 页 · ${(B.byteSize/1e6).toFixed(1)} MB</span></div>${epub('full')}
      <a class="textlink companion" href="${L.sibling}">互读《意识生成器》${icon('diag',17)}</a>
     </div></section>`;

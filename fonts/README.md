@@ -17,3 +17,5 @@
 | cmub.woff2 | cmunbx.otf | [cm-unicode-OFL.txt](cm-unicode-OFL.txt) |
 | pinyin.woff2 | LxgwPinyin-Regular.ttf | [LxgwPinyin-OFL.txt](LxgwPinyin-OFL.txt) |
 | jp.woff2 | ShipporiMincho-Regular.ttf | [ShipporiMincho-OFL.txt](ShipporiMincho-OFL.txt) |
+
+卦符用 GuaFu（sign-gua.woff2，[许可](GuaFu-OFL.txt)），码子用文鼎 PL 明体（sign-ma.woff2，[许可](bsmi00lp-LICENSE.txt)），符号拼成的乱码用 DejaVu Sans Bold（sign-uni.woff2，[许可](DejaVu-LICENSE.txt)），韩文用 Nanum Myeongjo（sign-kr.woff2，[许可](NanumMyeongjo-OFL.txt)）。「2050年的网上」另有子集，在 net 目录，取自思源宋体、思源黑体和上述两种。

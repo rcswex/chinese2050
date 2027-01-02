@@ -43,7 +43,7 @@ window.Lab = (() => {
  const name=cn?'未来汉语':'字素生成', peer=cn?'意识生成器':'未来汉语',short=cn?'未来汉语':B.title;
  const nav=cn?[['home','首页'],['solid','凝实'],['atlas','语脉图'],['lex','词典'],['compose','试写'],['machine','协作文言'],['study','研习'],['book','读全书']]:
   [['home','字阵'],['nights','两夜'],['four','四字实验'],['clock','时钟'],['arc','双弧'],['study','研究室'],['book','读全书']];
- const alias={film:'nights',texture:'nights',cross:'book',measure:'study',read:'book',refs:'book',index:'book',figures:'book',examples:'lex',quiz:'study',compare:'study',units:'four',methods:'study',stages:'study',article:'study'};
+ const alias={futures:'study',online:'study',play:'study',film:'nights',texture:'nights',cross:'book',measure:'study',read:'book',refs:'book',index:'book',figures:'book',examples:'lex',quiz:'study',compare:'study',units:'four',methods:'study',stages:'study',article:'study'};
  // The working language is also an installable skill, kept in its own repositories. A new release changes this line only.
  const skill={version:'v1.1.3',modules:60,cn:'https://github.com/rcswex/ai-wenyan/releases/tag/v1.1.3',en:'https://github.com/rcswex/en-aiwl/releases/tag/v1.1.3',how:'https://github.com/rcswex/ai-wenyan#安装方法'};
  const registry=Object.create(null), titles=Object.create(null),clean=[];let turn=0,token=0,tt=0;
@@ -154,10 +154,10 @@ window.Lab = (() => {
     <a id="pins" class="ib" href="#shelf" aria-label="书签与札记" title="书签与札记">${icon('mark',19)}</a>
     <a class="peer" href="${sibling}">${peer} ${icon('diag',15)}</a>${ib('menu','展开导航','id="menubtn"',23)}</div></div><div id="readbar"></div>`;
   if(cn)Lab.styleSwitch();
-  $('#menubtn').onclick=()=>modal(name,`<nav class="menu">${links}<a href="#shelf">书签与札记</a><a href="#index">全书索引</a><a href="#refs">参考文献</a><a href="#about">关于本站</a><a href="${sibling}">${peer} ${icon('diag')}</a></nav>`,{cls:'menu-pop'});
+  $('#menubtn').onclick=()=>modal(name,`<nav class="menu">${links}${cn?'<a href="#futures">汉语的几种未来</a><a href="#online">2050年的网上</a><a href="#play">动手试</a>':''}<a href="#shelf">书签与札记</a><a href="#index">全书索引</a><a href="#refs">参考文献</a><a href="#about">关于本站</a><a href="${sibling}">${peer} ${icon('diag')}</a></nav>`,{cls:'menu-pop'});
   updateCount();
   foot.innerHTML=`<div class="wrap footgrid"><a class="footbrand" href="#home"><img src="assets/icon.svg" alt="" width="28" height="28">${h(name)}</a>
-   <div class="footlinks"><a href="#book">全书目录</a><a href="#index">索引</a><a href="#figures">图表</a>${cn?'<a href="#solid">凝实</a><a href="#machine">协作文言</a>':''}<a href="#refs">参考文献</a><a href="#cross">两书互读</a><a href="#about">关于</a><a href="${sibling}">${peer} ${icon('diag',14)}</a></div>
+   <div class="footlinks"><a href="#book">全书目录</a><a href="#index">索引</a><a href="#figures">图表</a>${cn?'<a href="#solid">凝实</a><a href="#machine">协作文言</a><a href="#futures">几种未来</a><a href="#online">网上</a>':''}<a href="#refs">参考文献</a><a href="#cross">两书互读</a><a href="#about">关于</a><a href="${sibling}">${peer} ${icon('diag',14)}</a></div>
    <small>陈文戈 著</small>${getbook('footdown','下载 PDF','word')}</div>`
  }
  function about(){
@@ -181,9 +181,10 @@ window.Lab = (() => {
     <h2>关于本站</h2>
     <p>${cn?'本站把书中推演的语言当作一个可以试读、试写和反驳的系统。2026 年的语言事实、后续阶段的假设和 2050 年的拟例，各有自己的时间坐标。生成器在本机按场景、语法和评字关系组合试写，生成结果不计入书中例证。':'本站把书中论证改写为可操作的模型。各项演示都给出了可以改动的条件和观察的限度。四格时钟、记忆衰减和三色标记用于比较规则的后果。模型的运行不能证明机器有第一人称体验，也不能用于诊断。'}</p>
     <p>全书 ${B.pages} 页。网页版按章节重排，插图和表格可以放大，例号和页码回到所附 PDF。阅读时可按 <kbd>/</kbd> 检索，按 <kbd>Esc</kbd> 关闭浮窗。最后修订以随站 PDF 为准。</p>
+    ${cn?'<h2>第三版</h2><p>第三版添了<a href="#read/ch00">序篇</a>、<a href="#read/ch16s6">网络语体</a>和附录 E 至 H，重写了<a href="#read/ch18">第 18 章</a>，附录 B 换入新的<a href="#read/apB">语体试写</a>。网站添了<a href="#futures">汉语的几种未来</a>、<a href="#layers">语层图</a>、<a href="#online">2050年的网上</a>和<a href="#play">动手试</a>。网上的帖子、评论和弹幕都由本机算法拼成，不接驳模型，也不联网。</p><p>第二版的书和网站原样保存，可从这里打开：<a href="v2/index.html">第二版存档</a>。</p>':''}
     <h2>本机使用</h2><p>直接打开 index.html 即可。试写、搜索、演算和保存都在浏览器内完成。本站没有账号、统计脚本或联网生成。书签、札记和阅读位置只存在当前浏览器，切换设备、移动目录或清理网站数据后可能无法取回。可在<a href="#shelf">书签页</a>导出。文献外链由读者自行打开。${cn?'':'<a href="#film">《字阵》原片</a>仅在选择播放器后连接相应视频平台。布普雷两夜与纹理演示可离线使用。'}</p>
     <p>两站并列放置时，可从一站带着四个字到另一站继续。站点之间只在地址的井号后携带选择和文字。若只保留一站，仍可使用本站全部独立工具。请勿把私密材料写进分享链接。</p>
-    <h2>字形与版面</h2><p>思源宋体、思源黑体、CMU、Source Code Pro、EB Garamond、霞鹜拼音、Shippori Mincho 和 New Computer Modern Math。字体随本地版本提供，详见<a href="fonts/README.md">字体及许可</a>。正文、图版和试写另有著作权。</p>
+    <h2>字形与版面</h2><p>思源宋体、思源黑体、CMU、Source Code Pro、EB Garamond、霞鹜拼音、Shippori Mincho 和 New Computer Modern Math${cn?'，卦符和码子另用随书的专用字体':''}。字体随本地版本提供，详见<a href="fonts/README.md">字体及许可</a>。正文、图版和试写另有著作权。</p>
     <p class="micro">随站 PDF　SHA-256<br>${h(B.digest)}</p></article></section>`)
  }
  function route(fresh=false){
@@ -217,7 +218,7 @@ window.Lab = (() => {
    }
   });
   document.addEventListener('keydown',e=>{
-   if(e.isComposing||e.keyCode===229||popup.open||e.target.closest('input,select,textarea,[contenteditable]'))return;
+   if(e.isComposing||e.keyCode===229||popup.open||root.classList.contains('net-on')||e.target.closest('input,select,textarea,[contenteditable]'))return;
    if(e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')){e.preventDefault();Lab.search(chosen())}
   });
   window.addEventListener('hashchange',()=>route());
